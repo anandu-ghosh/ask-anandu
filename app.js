@@ -88,7 +88,7 @@ async function playReply(reply) {
 function ask(text) {
   const topic = classify(text);
   consecutiveUnknown = topic === 'unknown' ? consecutiveUnknown + 1 : 0;
-  const reply = profile[consecutiveUnknown === 3 ? 'repeatedUnknown' : topic];
+  const reply = profile[consecutiveUnknown === 2 ? 'repeatedUnknown' : topic];
   const exchange = el('exchange').content.cloneNode(true);
   exchange.querySelector('.visitor p').textContent = text;
   const answer = exchange.querySelector('.assistant p');

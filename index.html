@@ -11,12 +11,14 @@
 <body>
   <main>
     <section class="welcome" aria-labelledby="welcome-title">
-      <div>
-        <div class="avatar-shade" aria-hidden="true">
-          <span></span>
+      <div class="welcome-inner">
+        <div class="welcome-portrait">
+          <img src="images/banner-profile.webp" width="697" height="940" alt="">
         </div>
-        <h1 id="welcome-title">Hi, I’m Anandu.</h1>
-        <p>Welcome. Ask me about my work, backend projects, or interests.</p>
+        <div class="welcome-copy">
+          <h1 id="welcome-title">Hi, I’m Anandu.</h1>
+          <p>Welcome. Ask me about my work, backend projects, or interests.</p>
+        </div>
       </div>
       <a class="scroll-link" href="#chat">Scroll to chat <span aria-hidden="true">↓</span></a>
     </section>
@@ -47,7 +49,41 @@
         </form>
       </div>
     </section>
+    <section class="projects" aria-labelledby="projects-title">
+      <div class="projects-content">
+        <h2 id="projects-title">Projects</h2>
+        <div class="project-grid">
+          <article class="project-card">
+            <img src="images/switchboard.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+            <h3><span class="project-icon" aria-hidden="true">⚡</span>Switchboard configuration platform</h3>
+            <p>A web tool for designing electrical switchboards. Customers can select components, arrange modules, customize colors, and generate a bill of quantities. The platform keeps product data in sync and connects to services for configuration previews and purchasing.</p>
+          </article>
+          <article class="project-card">
+            <img src="images/employee-engagement.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+            <h3><span class="project-icon" aria-hidden="true">★</span>Employee engagement platform</h3>
+            <p>An internal application that tracks employee activities and achievements, awards recognition points, and supports award nominations. It pulls employee records from an HR system and sends notifications for birthdays, work anniversaries, and new hires.</p>
+          </article>
+          <article class="project-card">
+            <img src="images/construction.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+            <h3><span class="project-icon" aria-hidden="true">▤</span>Construction management system</h3>
+            <p>A platform with separate workspaces for administrators and engineers. Teams can allocate funds, manage inventory, staff, equipment, and contractors, and track project expenses and profitability.</p>
+          </article>
+          <article class="project-card">
+            <img src="images/automotive.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
+            <h3><span class="project-icon" aria-hidden="true">⚙</span>Automotive e-commerce platform</h3>
+            <p>An online store for automotive products with payment processing, customer analytics, and support for international purchases. Scheduled updates keep exchange rates current.</p>
+          </article>
+        </div>
+      </div>
+    </section>
   </main>
+  <footer class="site-footer">
+    <div class="footer-terminal">
+      <p><code><span aria-hidden="true">$ </span>git status</code></p>
+      <p>Working tree clean. Coffee mug empty.</p>
+    </div>
+    <a href="#welcome-title">Back to top ↑</a>
+  </footer>
 
   <template id="exchange">
     <div class="exchange">

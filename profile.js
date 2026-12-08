@@ -33,7 +33,7 @@ const profile = {
     audio: ''
   },
   projects: {
-    text: 'I’m open to working on all kinds of projects. My backend experience includes REST APIs, a product configurator, an employee intranet, and integrations that sync product information.',
+    text: 'My projects include a tool for configuring electrical switchboards, an employee recognition portal, a construction management system, and an automotive online store. I’m open to working on a range of products.',
     audio: ''
   },
   hometown: {
@@ -57,8 +57,8 @@ const profile = {
     audio: ''
   },
   repeatedUnknown: {
-    text: 'എടാ, നിന്നോട് പറഞ്ഞില്ലേ       പറ്റത്തില്ലെന്ന്, അതൊക്കെ       പറയാൻ പാടാ',
-    audio: 'audio/repeated-question-ml.mp3',
+    text: 'എടാ… കുറച്ചൊക്കെ അന്തസ്സ് വേണം. നിങ്ങളോട് പറഞ്ഞല്ലോ… വേറെ ചോദിക്കാൻ',
+    audio: 'audio/replay.mp3',
     lang: 'ml-IN'
   }
 };
