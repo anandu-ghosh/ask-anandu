@@ -68,15 +68,30 @@ body {
 }
 
 @media (max-width: 38rem) {
+  .welcome { padding-top: 0; }
+
   .welcome-inner {
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: .75rem;
+    gap: 0;
+  }
+
+  .welcome-portrait {
+    position: relative;
+    width: 100%;
+    height: clamp(13rem, 49svh, 27rem);
+  }
+
+  .welcome-portrait img {
+    object-fit: contain;
+    object-position: left bottom;
+    opacity: .8;
+    filter: grayscale(.35) brightness(.85);
+    mask-image: linear-gradient(to bottom, #000 74%, transparent);
   }
 
   .welcome-copy { grid-column: 1; }
-  .welcome-portrait { width: 100%; }
-  .welcome-portrait img { opacity: .24; object-position: left top; }
+  .welcome-copy h1 { font-size: clamp(2.4rem, 11vw, 4rem); }
 }
 
 h1, h2 {
