@@ -10,6 +10,7 @@ body {
 }
 
 .welcome {
+  position: relative;
   display: grid;
   grid-template-rows: 1fr auto;
   justify-items: center;
@@ -29,26 +30,35 @@ body {
 }
 
 .welcome-portrait {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 49%;
+  overflow: hidden;
   animation: welcome-enter .8s ease-out both;
 }
 
 .welcome-portrait img {
   display: block;
   width: 100%;
-  max-height: 72svh;
-  height: auto;
-  object-fit: contain;
-  filter: drop-shadow(0 1rem 1.5rem #0a231e88);
-  transition: transform .45s ease, filter .45s ease;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  filter: grayscale(1) sepia(.7) hue-rotate(85deg) saturate(.85) brightness(.72);
+  opacity: .48;
+  mask-image: linear-gradient(to right, #000 72%, transparent);
+  transition: transform .45s ease;
 }
 
-.welcome-copy { animation: welcome-enter .8s .12s ease-out both; }
+.welcome-copy {
+  position: relative;
+  grid-column: 2;
+  animation: welcome-enter .8s .12s ease-out both;
+}
 .welcome-copy h1 { font-size: clamp(3rem, 7vw, 7.5rem); }
 
 @media (hover: hover) and (pointer: fine) {
   .welcome-portrait:hover img {
     transform: translate(.55rem, -.5rem) rotate(-3deg) scale(1.04);
-    filter: drop-shadow(0 1.4rem 1.8rem #0a231ec0);
   }
 }
 
@@ -64,8 +74,9 @@ body {
     gap: .75rem;
   }
 
-  .welcome-portrait { width: min(62vw, 13rem); }
-  .welcome-portrait img { max-height: 42svh; object-position: left; }
+  .welcome-copy { grid-column: 1; }
+  .welcome-portrait { width: 100%; }
+  .welcome-portrait img { opacity: .24; object-position: left top; }
 }
 
 h1, h2 {
@@ -76,6 +87,7 @@ h1, h2 {
 .welcome p { font-size: clamp(1rem, 2vw, 1.3rem); }
 
 .scroll-link {
+  position: relative;
   align-self: end;
   text-align: center;
   display: grid;
