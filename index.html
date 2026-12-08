@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ask Anandu</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="profile.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main>
+    <section class="welcome" aria-labelledby="welcome-title">
+      <div>
+        <div class="avatar-shade" aria-hidden="true">
+          <span></span>
+        </div>
+        <h1 id="welcome-title">Hi, I’m Anandu.</h1>
+        <p>Welcome. Ask me about my work, backend projects, or interests.</p>
+      </div>
+      <a class="scroll-link" href="#chat">Scroll to chat <span aria-hidden="true">↓</span></a>
+    </section>
+
+    <section class="chat" id="chat" aria-labelledby="chat-title">
+      <div class="chat-panel">
+        <header>
+          <h2 id="chat-title">Ask Anandu</h2>
+          <button type="button" id="mic" aria-pressed="false">Use microphone</button>
+          <p id="status" role="status"></p>
+        </header>
+        <div id="messages" role="log" aria-label="Conversation" tabindex="0"></div>
+        <form id="chat-form">
+          <div id="suggestions" role="group" aria-label="Suggested questions">
+            <button type="button">What’s your name?</button>
+            <button type="button">Tell me about yourself.</button>
+            <button type="button">How many years of experience do you have?</button>
+            <button type="button">What technologies do you use?</button>
+            <button type="button">How do you approach software architecture?</button>
+            <button type="button">What projects have you built?</button>
+            <button type="button">What are your hobbies?</button>
+          </div>
+          <label for="question">Your question</label>
+          <div class="composer">
+            <input id="question" required maxlength="1000" placeholder="Have you built any APIs?" autocomplete="off">
+            <button type="submit" id="send">Send</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <template id="exchange">
+    <div class="exchange">
+      <div class="visitor"><strong>You</strong><p></p></div>
+      <div class="assistant"><strong>Anandu</strong><p></p><button class="play" type="button">Play reply</button></div>
+    </div>
+  </template>
+</body>
+</html>
