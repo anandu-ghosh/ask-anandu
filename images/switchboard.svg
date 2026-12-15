@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t">
+  <title id="t">A switchboard configurator: a wall plate with switch and socket modules, colour choices and a bill of quantities</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3ebe0"/>
+      <stop offset="1" stop-color="#cbd8c6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173f37" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+
+  <!-- wall plate -->
+  <g filter="url(#shadow)">
+    <rect x="80" y="120" width="440" height="260" rx="26" fill="#3f7a63"/>
+  </g>
+  <rect x="112" y="152" width="376" height="196" rx="14" fill="#165244"/>
+  <g>
+    <rect x="130" y="170" width="100" height="160" rx="10" fill="#f6f2e9"/>
+    <rect x="160" y="200" width="40" height="8" rx="4" fill="#9fb8ad"/>
+    <rect x="245" y="170" width="100" height="160" rx="10" fill="#f6f2e9"/>
+    <rect x="275" y="200" width="40" height="8" rx="4" fill="#9fb8ad"/>
+    <rect x="360" y="170" width="110" height="160" rx="10" fill="#f6f2e9"/>
+    <circle cx="415" cy="225" r="9" fill="#165244"/>
+    <rect x="393" y="262" width="12" height="22" rx="3" fill="#165244"/>
+    <rect x="425" y="262" width="12" height="22" rx="3" fill="#165244"/>
+  </g>
+  <!-- module being added -->
+  <g filter="url(#shadow)" transform="translate(250 410) rotate(-6)">
+    <rect width="90" height="80" rx="10" fill="#f6f2e9" stroke="#b65e23" stroke-width="3" stroke-dasharray="8 6"/>
+    <rect x="25" y="34" width="40" height="8" rx="4" fill="#b65e23"/>
+  </g>
+  <path d="M300 405 C 300 395, 300 390, 300 385" stroke="#b65e23" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+  <!-- configurator panel -->
+  <g filter="url(#shadow)">
+    <rect x="600" y="70" width="290" height="400" rx="14" fill="#f6f2e9"/>
+  </g>
+  <rect x="600" y="70" width="290" height="36" rx="14" fill="#165244"/>
+  <rect x="600" y="92" width="290" height="14" fill="#165244"/>
+  <circle cx="622" cy="88" r="5" fill="#e0685a"/>
+  <circle cx="640" cy="88" r="5" fill="#e7b54a"/>
+  <circle cx="658" cy="88" r="5" fill="#6cc070"/>
+  <rect x="626" y="128" width="110" height="10" rx="5" fill="#9fb8ad"/>
+  <g>
+    <circle cx="644" cy="172" r="18" fill="#3f7a63" stroke="#165244" stroke-width="4"/>
+    <circle cx="694" cy="172" r="18" fill="#f6f2e9" stroke="#9fb8ad" stroke-width="3"/>
+    <circle cx="744" cy="172" r="18" fill="#b65e23"/>
+    <circle cx="794" cy="172" r="18" fill="#2b3a36"/>
+    <circle cx="844" cy="172" r="18" fill="#e7b54a"/>
+  </g>
+  <rect x="626" y="218" width="150" height="10" rx="5" fill="#9fb8ad"/>
+  <g fill="#cfe1d4">
+    <rect x="626" y="246" width="238" height="34" rx="8"/>
+    <rect x="626" y="290" width="238" height="34" rx="8"/>
+    <rect x="626" y="334" width="238" height="34" rx="8"/>
+  </g>
+  <g fill="#3f7a63">
+    <rect x="640" y="258" width="110" height="10" rx="5"/>
+    <rect x="640" y="302" width="90" height="10" rx="5"/>
+    <rect x="640" y="346" width="120" height="10" rx="5"/>
+  </g>
+  <g fill="#165244">
+    <rect x="812" y="258" width="38" height="10" rx="5"/>
+    <rect x="812" y="302" width="38" height="10" rx="5"/>
+    <rect x="812" y="346" width="38" height="10" rx="5"/>
+  </g>
+  <rect x="626" y="398" width="238" height="44" rx="22" fill="#165244"/>
+  <text x="745" y="427" text-anchor="middle" font-family="system-ui, sans-serif" font-size="17" fill="#f6f2e9">Generate BOQ</text>
+</svg>

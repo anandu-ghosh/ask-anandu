@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t">
+  <title id="t">A cloud billing service connected to three stores, with a sales dashboard and a receipt</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3ebe0"/>
+      <stop offset="1" stop-color="#cbd8c6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173f37" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+  <rect y="430" width="960" height="110" fill="#b9c9b3"/>
+
+  <!-- connection lines from the cloud to each store -->
+  <g fill="none" stroke="#3f7a63" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round">
+    <path d="M300 190 C 300 260, 150 260, 150 330"/>
+    <path d="M330 200 L 330 330"/>
+    <path d="M360 190 C 360 260, 510 260, 510 330"/>
+  </g>
+
+  <!-- cloud -->
+  <g filter="url(#shadow)">
+    <path d="M220 190 a55 55 0 0 1 20-106 a75 75 0 0 1 140-20 a60 60 0 0 1 80 66 a50 50 0 0 1-10 60 z" fill="#f6f2e9"/>
+  </g>
+  <text x="330" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="30" fill="#165244">Billing cloud</text>
+  <circle cx="330" cy="105" r="14" fill="#6cc070"/>
+  <path d="M323 105 l5 5 l10-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- three stores -->
+  <g filter="url(#shadow)">
+    <g transform="translate(85 330)">
+      <rect width="130" height="100" rx="8" fill="#f6f2e9"/>
+      <path d="M0 0 h130 v28 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 z" fill="#165244"/>
+      <rect x="20" y="50" width="38" height="50" rx="4" fill="#3f7a63"/>
+      <rect x="72" y="50" width="40" height="28" rx="4" fill="#cfe1d4"/>
+    </g>
+    <g transform="translate(265 330)">
+      <rect width="130" height="100" rx="8" fill="#f6f2e9"/>
+      <path d="M0 0 h130 v28 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 z" fill="#b65e23"/>
+      <rect x="20" y="50" width="38" height="50" rx="4" fill="#3f7a63"/>
+      <rect x="72" y="50" width="40" height="28" rx="4" fill="#cfe1d4"/>
+    </g>
+    <g transform="translate(445 330)">
+      <rect width="130" height="100" rx="8" fill="#f6f2e9"/>
+      <path d="M0 0 h130 v28 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 q-16 14 -32.5 0 z" fill="#3f7a63"/>
+      <rect x="20" y="50" width="38" height="50" rx="4" fill="#165244"/>
+      <rect x="72" y="50" width="40" height="28" rx="4" fill="#cfe1d4"/>
+    </g>
+  </g>
+
+  <!-- monitoring dashboard -->
+  <g filter="url(#shadow)">
+    <rect x="630" y="70" width="270" height="230" rx="14" fill="#f6f2e9"/>
+  </g>
+  <rect x="630" y="70" width="270" height="36" rx="14" fill="#165244"/>
+  <rect x="630" y="92" width="270" height="14" fill="#165244"/>
+  <circle cx="652" cy="88" r="5" fill="#e0685a"/>
+  <circle cx="670" cy="88" r="5" fill="#e7b54a"/>
+  <circle cx="688" cy="88" r="5" fill="#6cc070"/>
+  <g fill="#3f7a63">
+    <rect x="660" y="210" width="28" height="60" rx="4"/>
+    <rect x="702" y="180" width="28" height="90" rx="4"/>
+    <rect x="744" y="195" width="28" height="75" rx="4"/>
+    <rect x="786" y="150" width="28" height="120" rx="4" fill="#b65e23"/>
+    <rect x="828" y="170" width="28" height="100" rx="4"/>
+  </g>
+  <rect x="656" y="124" width="120" height="10" rx="5" fill="#9fb8ad"/>
+  <rect x="656" y="142" width="80" height="8" rx="4" fill="#cfe1d4"/>
+  <line x1="652" y1="272" x2="876" y2="272" stroke="#9fb8ad" stroke-width="2"/>
+
+  <!-- receipt -->
+  <g filter="url(#shadow)" transform="translate(690 320) rotate(-4)">
+    <path d="M0 0 h150 v150 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 l-15 -10 l-15 10 z" fill="#fffdf7"/>
+    <rect x="20" y="20" width="80" height="10" rx="5" fill="#165244"/>
+    <rect x="20" y="46" width="110" height="7" rx="3.5" fill="#cfe1d4"/>
+    <rect x="20" y="64" width="95" height="7" rx="3.5" fill="#cfe1d4"/>
+    <rect x="20" y="82" width="105" height="7" rx="3.5" fill="#cfe1d4"/>
+    <rect x="20" y="108" width="50" height="10" rx="5" fill="#3f7a63"/>
+    <rect x="90" y="108" width="40" height="10" rx="5" fill="#b65e23"/>
+  </g>
+</svg>

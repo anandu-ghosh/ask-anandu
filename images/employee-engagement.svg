@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="t">
+  <title id="t">An employee recognition dashboard with a star award, team members, points and celebration notifications</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e3ebe0"/>
+      <stop offset="1" stop-color="#cbd8c6"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="130%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#173f37" flood-opacity=".18"/>
+    </filter>
+  </defs>
+  <rect width="960" height="540" fill="url(#bg)"/>
+
+  <!-- leaderboard window -->
+  <g filter="url(#shadow)">
+    <rect x="70" y="70" width="470" height="400" rx="16" fill="#f6f2e9"/>
+  </g>
+  <rect x="70" y="70" width="470" height="40" rx="16" fill="#165244"/>
+  <rect x="70" y="94" width="470" height="16" fill="#165244"/>
+  <circle cx="94" cy="90" r="6" fill="#e0685a"/>
+  <circle cx="114" cy="90" r="6" fill="#e7b54a"/>
+  <circle cx="134" cy="90" r="6" fill="#6cc070"/>
+  <rect x="100" y="134" width="150" height="12" rx="6" fill="#9fb8ad"/>
+
+  <g>
+    <rect x="100" y="166" width="410" height="80" rx="12" fill="#e1eddf"/>
+    <circle cx="146" cy="206" r="24" fill="#3f7a63"/>
+    <circle cx="146" cy="198" r="9" fill="#f6f2e9"/>
+    <path d="M130 222 a16 12 0 0 1 32 0 z" fill="#f6f2e9"/>
+    <rect x="186" y="192" width="130" height="11" rx="5.5" fill="#165244"/>
+    <rect x="186" y="212" width="90" height="9" rx="4.5" fill="#9fb8ad"/>
+    <rect x="360" y="200" width="130" height="12" rx="6" fill="#cfe1d4"/>
+    <rect x="360" y="200" width="118" height="12" rx="6" fill="#b65e23"/>
+  </g>
+  <g>
+    <rect x="100" y="258" width="410" height="80" rx="12" fill="#fffdf7"/>
+    <circle cx="146" cy="298" r="24" fill="#b65e23"/>
+    <circle cx="146" cy="290" r="9" fill="#f6f2e9"/>
+    <path d="M130 314 a16 12 0 0 1 32 0 z" fill="#f6f2e9"/>
+    <rect x="186" y="284" width="110" height="11" rx="5.5" fill="#165244"/>
+    <rect x="186" y="304" width="80" height="9" rx="4.5" fill="#9fb8ad"/>
+    <rect x="360" y="292" width="130" height="12" rx="6" fill="#cfe1d4"/>
+    <rect x="360" y="292" width="92" height="12" rx="6" fill="#3f7a63"/>
+  </g>
+  <g>
+    <rect x="100" y="350" width="410" height="80" rx="12" fill="#fffdf7"/>
+    <circle cx="146" cy="390" r="24" fill="#e7b54a"/>
+    <circle cx="146" cy="382" r="9" fill="#f6f2e9"/>
+    <path d="M130 406 a16 12 0 0 1 32 0 z" fill="#f6f2e9"/>
+    <rect x="186" y="376" width="120" height="11" rx="5.5" fill="#165244"/>
+    <rect x="186" y="396" width="70" height="9" rx="4.5" fill="#9fb8ad"/>
+    <rect x="360" y="384" width="130" height="12" rx="6" fill="#cfe1d4"/>
+    <rect x="360" y="384" width="70" height="12" rx="6" fill="#3f7a63"/>
+  </g>
+
+  <!-- star award badge -->
+  <g filter="url(#shadow)">
+    <circle cx="735" cy="190" r="100" fill="#165244"/>
+  </g>
+  <circle cx="735" cy="190" r="80" fill="#3f7a63"/>
+  <path d="M735 128 l18 38 l42 5 l-31 29 l8 41 l-37 -20 l-37 20 l8 -41 l-31 -29 l42 -5 z" fill="#e7b54a"/>
+  <path d="M690 280 l-20 70 l30 -14 l18 26 l17 -62 z" fill="#b65e23"/>
+  <path d="M780 280 l20 70 l-30 -14 l-18 26 l-17 -62 z" fill="#b65e23"/>
+
+  <!-- notification cards -->
+  <g filter="url(#shadow)">
+    <rect x="610" y="370" width="280" height="56" rx="12" fill="#f6f2e9"/>
+    <rect x="640" y="440" width="250" height="50" rx="12" fill="#f6f2e9"/>
+  </g>
+  <!-- cake icon -->
+  <rect x="628" y="396" width="34" height="18" rx="3" fill="#b65e23"/>
+  <rect x="643" y="382" width="4" height="14" fill="#e7b54a"/>
+  <rect x="676" y="388" width="140" height="10" rx="5" fill="#165244"/>
+  <rect x="676" y="404" width="96" height="8" rx="4" fill="#9fb8ad"/>
+  <!-- bell icon -->
+  <path d="M660 476 a12 12 0 0 1 24 0 v4 h-24 z" fill="#3f7a63"/>
+  <circle cx="672" cy="484" r="3" fill="#3f7a63"/>
+  <rect x="698" y="456" width="130" height="10" rx="5" fill="#165244"/>
+  <rect x="698" y="472" width="80" height="8" rx="4" fill="#9fb8ad"/>
+</svg>

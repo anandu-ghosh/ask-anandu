@@ -1,95 +1,343 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ask Anandu</title>
-  <link rel="stylesheet" href="styles.css">
-  <script src="profile.js" defer></script>
-  <script src="app.js" defer></script>
-</head>
-<body>
-  <main>
-    <section class="welcome" aria-labelledby="welcome-title">
-      <div class="welcome-inner">
-        <div class="welcome-portrait">
-          <img src="images/banner-profile-anandu.webp" width="802" height="940" alt="Illustrated side profile of Anandu">
-        </div>
-        <div class="welcome-copy">
-          <h1 id="welcome-title">Hi, I’m Anandu.</h1>
-          <p>Welcome. Ask me about my work, backend projects, or interests.</p>
-        </div>
-      </div>
-      <a class="scroll-link" href="#chat">Scroll to chat <span aria-hidden="true">↓</span></a>
-    </section>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Anandu – Senior Software Developer | Ask Anandu</title>
+    <meta
+      name="description"
+      content="Anandu is a senior software developer with more than ten years of experience in PHP, Laravel, REST APIs, application security and performance. Ask him about his work by voice or text, browse his projects, and explore an interactive 3D bioluminescent pond."
+    />
+    <meta name="author" content="Anandu" />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#112f29" />
 
-    <section class="chat" id="chat" aria-labelledby="chat-title">
-      <div class="chat-panel">
-        <header>
-          <h2 id="chat-title">Ask Anandu</h2>
-          <button type="button" id="mic" aria-pressed="false">Use microphone</button>
-          <p id="status" role="status"></p>
-        </header>
-        <div id="messages" role="log" aria-label="Conversation" tabindex="0"></div>
-        <form id="chat-form">
-          <div id="suggestions" role="group" aria-label="Suggested questions">
-            <button type="button">What’s your name?</button>
-            <button type="button">Tell me about yourself.</button>
-            <button type="button">How many years of experience do you have?</button>
-            <button type="button">What technologies do you use?</button>
-            <button type="button">How do you approach software architecture?</button>
-            <button type="button">What projects have you built?</button>
-            <button type="button">What are your hobbies?</button>
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://anandu-ghosh.github.io/ask-anandu/" />
+    <link rel="canonical" href="https://anandu-ghosh.github.io/ask-anandu/" />
+    <meta property="og:site_name" content="Ask Anandu" />
+    <meta property="og:title" content="Anandu – Senior Software Developer" />
+    <meta
+      property="og:description"
+      content="Ask Anandu about his work by voice or text, browse his projects, and step into a glowing 3D virtual pond."
+    />
+    <meta property="og:image" content="https://anandu-ghosh.github.io/ask-anandu/images/banner-profile-anandu.webp" />
+    <meta property="og:image:alt" content="Illustrated side profile of Anandu" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Anandu – Senior Software Developer" />
+    <meta
+      name="twitter:description"
+      content="Ask Anandu about his work, browse his projects, and step into a glowing 3D virtual pond."
+    />
+    <meta name="twitter:image" content="https://anandu-ghosh.github.io/ask-anandu/images/banner-profile-anandu.webp" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23112f29'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23fffdf7' font-family='Georgia,serif'%3EA%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preload" as="image" href="images/banner-profile-anandu.webp" />
+    <link rel="stylesheet" href="styles.css?v=20261215b" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Anandu",
+        "jobTitle": "Senior Software Developer",
+        "description": "Senior software developer with more than ten years of experience building scalable web applications, product configurators and SaaS solutions.",
+        "image": "https://anandu-ghosh.github.io/ask-anandu/images/banner-profile-anandu.webp",
+        "url": "https://anandu-ghosh.github.io/ask-anandu/",
+        "knowsAbout": [
+          "Software architecture",
+          "Laravel",
+          "PHP",
+          "Node.js",
+          "REST APIs",
+          "React",
+          "MySQL",
+          "Application security",
+          "AWS",
+          "CI/CD"
+        ],
+        "knowsLanguage": ["en", "ml"]
+      }
+    </script>
+    <script src="profile.js?v=20261215b" defer></script>
+    <script src="app.js?v=20261215b" defer></script>
+  </head>
+  <body>
+    <main>
+      <section class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-inner">
+          <div class="welcome-portrait">
+            <img
+              src="images/banner-profile-anandu.webp"
+              width="802"
+              height="940"
+              alt="Illustrated side profile of Anandu"
+            />
           </div>
-          <label for="question">Your question</label>
-          <div class="composer">
-            <input id="question" required maxlength="1000" placeholder="Have you built any APIs?" autocomplete="off">
-            <button type="submit" id="send">Send</button>
+          <div class="welcome-copy">
+            <p class="welcome-role">Senior Software Developer · 10+ years</p>
+            <h1 id="welcome-title">Hi, I’m Anandu.</h1>
+            <p class="welcome-lead">
+              Welcome, and thank you for stopping by. I design and build scalable web applications,
+              product configurators, and SaaS platforms, with a focus on PHP, Laravel, clean APIs,
+              and secure, reliable code.
+            </p>
+            <div class="welcome-actions">
+              <a class="btn btn-primary" href="#chat">Ask me anything</a>
+              <a class="btn btn-secondary" href="#projects">View my projects</a>
+            </div>
+            <p class="welcome-invite">
+              Prefer a quiet break? Visit my
+              <a href="#pond">virtual pond</a>
+              at the end of the page.
+            </p>
           </div>
-        </form>
+        </div>
+        <a class="scroll-link" href="#chat">
+          Scroll to chat
+          <span aria-hidden="true">↓</span>
+        </a>
+      </section>
+
+      <section class="chat" id="chat" aria-labelledby="chat-title">
+        <div class="chat-panel">
+          <header>
+            <h2 id="chat-title">Ask Anandu</h2>
+            <button type="button" id="mic" aria-pressed="false">Use microphone</button>
+            <p id="status" role="status"></p>
+          </header>
+          <div id="messages" role="log" aria-label="Conversation" tabindex="0"></div>
+          <form id="chat-form">
+            <div id="suggestions" role="group" aria-label="Suggested questions">
+              <button type="button">Tell me about yourself.</button>
+              <button type="button">How many years of experience do you have?</button>
+              <button type="button">Where do you work now?</button>
+              <button type="button">Where have you worked before?</button>
+              <button type="button">What technologies do you use?</button>
+              <button type="button">Which databases do you use?</button>
+              <button type="button">Do you have security experience?</button>
+              <button type="button">Do you work with cloud and CI/CD?</button>
+              <button type="button">Do you use AI tools?</button>
+              <button type="button">What integrations have you built?</button>
+              <button type="button">Tell me about the switchboard configurator.</button>
+              <button type="button">Tell me about the cloud billing system.</button>
+              <button type="button">Tell me about your custom CMS.</button>
+              <button type="button">How do you approach software architecture?</button>
+              <button type="button">Do you mentor developers?</button>
+              <button type="button">What is your education?</button>
+              <button type="button">What are your hobbies?</button>
+              <button type="button">What is the virtual pond?</button>
+            </div>
+            <label for="question">Your question</label>
+            <div class="composer">
+              <input
+                id="question"
+                required
+                maxlength="1000"
+                placeholder="Have you built any APIs?"
+                autocomplete="off"
+              />
+              <button type="submit" id="send">Send</button>
+            </div>
+          </form>
+        </div>
+      </section>
+      <section class="projects" id="projects" aria-labelledby="projects-title">
+        <div class="projects-content">
+          <h2 id="projects-title">Projects</h2>
+          <div class="project-grid">
+            <article class="project-card">
+              <img
+                src="images/switchboard.svg"
+                alt="A switchboard configurator: a wall plate with switch and socket modules, colour choices and a bill of quantities"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">⚡</span>
+                Switchboard configuration platform
+              </h3>
+              <p>
+                A web tool for designing electrical switchboards. Customers can select components,
+                arrange modules, customize colors, and generate a bill of quantities. The platform
+                keeps product data in sync and connects to services for configuration previews and
+                purchasing.
+              </p>
+            </article>
+            <article class="project-card">
+              <img
+                src="images/employee-engagement.svg"
+                alt="An employee recognition dashboard with a star award, team members, points and celebration notifications"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">★</span>
+                Employee engagement platform
+              </h3>
+              <p>
+                An internal application that tracks employee activities and achievements, awards
+                recognition points, and supports award nominations. It pulls employee records from
+                an HR system and sends notifications for birthdays, work anniversaries, and new
+                hires.
+              </p>
+            </article>
+            <article class="project-card">
+              <img
+                src="images/construction.svg"
+                alt="A building under construction with a crane, a hard hat and a project budget dashboard"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">▤</span>
+                Construction management system
+              </h3>
+              <p>
+                A platform with separate workspaces for administrators and engineers. Teams can
+                allocate funds, manage inventory, staff, equipment, and contractors, and track
+                project expenses and profitability.
+              </p>
+            </article>
+            <article class="project-card">
+              <img
+                src="images/automotive.svg"
+                alt="An online car parts store with a brake disc product, a shopping cart, a card payment and currency exchange"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">⚙</span>
+                Automotive e-commerce platform
+              </h3>
+              <p>
+                An online store for automotive products with payment processing, customer analytics,
+                and support for international purchases. Scheduled updates keep exchange rates
+                current.
+              </p>
+            </article>
+            <article class="project-card">
+              <img
+                src="images/cloud-billing.svg"
+                alt="A cloud billing service connected to three stores, with a sales dashboard and a receipt"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">☁</span>
+                Cloud billing system
+              </h3>
+              <p>
+                A cloud-based billing platform that serves multiple stores at the same time. Owners
+                manage billing for every store from one place and monitor how each store is doing.
+              </p>
+            </article>
+            <article class="project-card">
+              <img
+                src="images/custom-cms.svg"
+                alt="A content management editor with page sections, connected to an S3 bucket of images, video and files"
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+              />
+              <h3>
+                <span class="project-icon" aria-hidden="true">▦</span>
+                Custom CMS with S3 asset storage
+              </h3>
+              <p>
+                A custom content management system where editors manage each page section by
+                section. All images, videos, and files are stored in Amazon S3 and connected to the
+                sections that use them.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="pond-invite" aria-labelledby="pond-title">
+        <div class="pond-invite-content">
+          <p class="eyebrow">Take a break</p>
+          <h2 id="pond-title">Step into my virtual pond</h2>
+          <p>
+            Thanks for visiting. Before you go, spend a quiet minute by the water. Touch the pond to
+            make it glow at night, watch koi and betta fish by day, and wait for the rain and
+            thunder to roll in. Use the time slider to travel through the day.
+          </p>
+          <p class="pond-tip">
+            <span aria-hidden="true">🔊</span>
+            Turn your sound on. Scroll down and tap the forest to begin.
+          </p>
+        </div>
+      </section>
+
+      <section class="pond" id="pond" aria-label="Bioluminescent Pond, interactive 3D scene">
+        <iframe
+          src="pond/index.html"
+          title="Bioluminescent Pond, an interactive 3D pond in a pine forest"
+          loading="lazy"
+          allow="fullscreen; autoplay"
+          allowfullscreen
+        ></iframe>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-main">
+        <div class="footer-terminal">
+          <div class="terminal-bar" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <small>anandu@portfolio: ~</small>
+          </div>
+          <div class="terminal-body">
+            <p>
+              <code>
+                <span aria-hidden="true">$</span>
+                <span id="term-cmd">git status</span>
+                <span class="cursor" aria-hidden="true"></span>
+              </code>
+            </p>
+            <p id="term-out" aria-live="polite">Working tree clean. Coffee mug empty.</p>
+          </div>
+          <button type="button" id="term-run">▶ Run another command</button>
+        </div>
+        <p class="footer-credit">
+          Built in 15 minutes with
+          <strong>Codex</strong>
+          and
+          <strong>Claude Code</strong>
+          .
+          <span>The coffee took longer. ☕</span>
+        </p>
       </div>
-    </section>
-    <section class="projects" aria-labelledby="projects-title">
-      <div class="projects-content">
-        <h2 id="projects-title">Projects</h2>
-        <div class="project-grid">
-          <article class="project-card">
-            <img src="images/switchboard.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <h3><span class="project-icon" aria-hidden="true">⚡</span>Switchboard configuration platform</h3>
-            <p>A web tool for designing electrical switchboards. Customers can select components, arrange modules, customize colors, and generate a bill of quantities. The platform keeps product data in sync and connects to services for configuration previews and purchasing.</p>
-          </article>
-          <article class="project-card">
-            <img src="images/employee-engagement.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <h3><span class="project-icon" aria-hidden="true">★</span>Employee engagement platform</h3>
-            <p>An internal application that tracks employee activities and achievements, awards recognition points, and supports award nominations. It pulls employee records from an HR system and sends notifications for birthdays, work anniversaries, and new hires.</p>
-          </article>
-          <article class="project-card">
-            <img src="images/construction.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <h3><span class="project-icon" aria-hidden="true">▤</span>Construction management system</h3>
-            <p>A platform with separate workspaces for administrators and engineers. Teams can allocate funds, manage inventory, staff, equipment, and contractors, and track project expenses and profitability.</p>
-          </article>
-          <article class="project-card">
-            <img src="images/automotive.webp" alt="" width="960" height="540" loading="lazy" decoding="async">
-            <h3><span class="project-icon" aria-hidden="true">⚙</span>Automotive e-commerce platform</h3>
-            <p>An online store for automotive products with payment processing, customer analytics, and support for international purchases. Scheduled updates keep exchange rates current.</p>
-          </article>
+      <a href="#welcome-title">Back to top ↑</a>
+    </footer>
+
+    <template id="exchange">
+      <div class="exchange">
+        <div class="visitor">
+          <strong>You</strong>
+          <p></p>
+        </div>
+        <div class="assistant">
+          <strong>Anandu</strong>
+          <p></p>
+          <button class="play" type="button">Play reply</button>
         </div>
       </div>
-    </section>
-  </main>
-  <footer class="site-footer">
-    <div class="footer-terminal">
-      <p><code><span aria-hidden="true">$ </span>git status</code></p>
-      <p>Working tree clean. Coffee mug empty.</p>
-    </div>
-    <a href="#welcome-title">Back to top ↑</a>
-  </footer>
-
-  <template id="exchange">
-    <div class="exchange">
-      <div class="visitor"><strong>You</strong><p></p></div>
-      <div class="assistant"><strong>Anandu</strong><p></p><button class="play" type="button">Play reply</button></div>
-    </div>
-  </template>
-</body>
+    </template>
+  </body>
 </html>

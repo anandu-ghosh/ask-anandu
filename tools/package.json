@@ -1,0 +1,13 @@
+{
+  "name": "ask-anandu-tools",
+  "private": true,
+  "type": "module",
+  "description": "Generates the recorded voice replies in audio/replies/ from profile.js",
+  "scripts": {
+    "voices": "node generate-voices.mjs"
+  },
+  "dependencies": {
+    "ffmpeg-static": "^5.2.0",
+    "msedge-tts": "^2.1.1"
+  }
+}
