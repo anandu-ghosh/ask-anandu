@@ -6,6 +6,7 @@ const statusLine = el('status');
 const mic = el('mic');
 const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
 let activeAudio;
+let activeButton; // the reply's Play/Stop button while its voice is playing
 let listening = false;
 let consecutiveUnknown = 0;
 
@@ -204,10 +205,24 @@ function classify(text) {
   return topicRules.find(([, pattern]) => pattern.test(normalized))?.[0] ?? 'unknown';
 }
 
+// Each reply's button reads "Stop reply" while that reply is speaking (Section 508: audio control).
+function markPlaying(button) {
+  if (activeButton && activeButton !== button) markStopped(activeButton);
+  activeButton = button;
+  if (button) button.textContent = 'Stop reply';
+}
+
+function markStopped(button) {
+  if (!button) return;
+  button.textContent = 'Play reply';
+  if (activeButton === button) activeButton = undefined;
+}
+
 function stopVoice() {
   activeAudio?.pause();
   activeAudio = undefined;
   window.speechSynthesis?.cancel();
+  markStopped(activeButton);
 }
 
 // Known voice names by gender across Windows/Edge, macOS/iOS, Chrome and Android.
@@ -249,11 +264,15 @@ async function pickVoice(lang) {
   );
 }
 
-async function playReply(reply) {
+async function playReply(reply, button) {
   stopVoice();
+  markPlaying(button);
   if (reply.audio) {
     const audio = new Audio(reply.audio);
     activeAudio = audio;
+    audio.addEventListener('ended', () => {
+      if (activeAudio === audio) stopVoice();
+    });
     try {
       await audio.play();
       return;
@@ -264,13 +283,18 @@ async function playReply(reply) {
   }
 
   const synthesis = window.speechSynthesis;
-  if (!synthesis) return;
+  if (!synthesis) {
+    markStopped(button);
+    return;
+  }
   const lang = reply.lang ?? 'en-IN';
   const voice = await pickVoice(lang);
   if (lang === 'ml-IN' && !voice) {
     statusLine.textContent = 'Malayalam audio needs a Malayalam voice or a recording.';
+    markStopped(button);
     return;
   }
+  if (activeButton !== button) return; // stopped while the voice list was loading
 
   const malayalam = lang === 'ml-IN';
   const utterance = new SpeechSynthesisUtterance(
@@ -280,6 +304,9 @@ async function playReply(reply) {
   utterance.lang = voice?.lang ?? lang;
   utterance.rate = malayalam ? 0.8 : 0.95;
   utterance.pitch = malayalam ? 0.8 : 0.9;
+  utterance.onend = () => {
+    if (activeButton === button) markStopped(button);
+  };
   synthesis.speak(utterance);
 }
 
@@ -297,7 +324,9 @@ function ask(text) {
   const answer = exchange.querySelector('.assistant p');
   answer.textContent = reply.text;
   if (reply.lang) answer.lang = reply.lang;
-  exchange.querySelector('.play').onclick = () => playReply(reply);
+  const playButton = exchange.querySelector('.play');
+  playButton.onclick = () =>
+    activeButton === playButton ? stopVoice() : playReply(reply, playButton);
   const messages = el('messages');
   messages.append(exchange);
   messages.scrollTop = messages.scrollHeight;
@@ -308,8 +337,13 @@ function ask(text) {
   });
   question.value = '';
   statusLine.textContent = '';
-  playReply(reply);
+  playReply(reply, playButton);
 }
+
+// Escape stops a reply that is speaking.
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && activeButton) stopVoice();
+});
 
 el('chat-form').onsubmit = (event) => {
   event.preventDefault();
@@ -336,7 +370,7 @@ if (Recognition) {
     listening = false;
     el('send').disabled = false;
     mic.textContent = 'Use microphone';
-    mic.setAttribute('aria-pressed', 'false');
+    mic.classList.remove('is-listening');
     if (statusLine.textContent === 'Listening…') statusLine.textContent = '';
   };
   mic.onclick = () => {
@@ -350,7 +384,7 @@ if (Recognition) {
       listening = true;
       el('send').disabled = true;
       mic.textContent = 'Stop listening';
-      mic.setAttribute('aria-pressed', 'true');
+      mic.classList.add('is-listening');
       statusLine.textContent = 'Listening…';
     } catch {
       statusLine.textContent = 'Microphone unavailable. You can type your question.';

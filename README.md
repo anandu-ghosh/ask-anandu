@@ -14,7 +14,7 @@ If you're here to read code, welcome. If you're here for the story, read on.
 
 A CV is a wall of text. Nobody reads walls of text. So the idea was simple: a page where you can **ask Anandu questions**, by typing or by voice, and get an answer read back to you.
 
-No backend. No database. No AI model behind the scenes. Just a small set of patterns in [`app.js`](app.js) that recognize what you're asking ("Where do you work?", "Do you know Laravel?", "What are your hobbies?") and match it to a reply in [`data/replies.json`](data/replies.json). It's honest, it's fast, and it runs anywhere a static file can.
+No backend. No database. No AI model behind the scenes. Just a small set of patterns in [`js/app.js`](js/app.js) that recognize what you're asking ("Where do you work?", "Do you know Laravel?", "What are your hobbies?") and match it to a reply in [`data/replies.json`](data/replies.json). It's honest, it's fast, and it runs anywhere a static file can.
 
 ### Chapter 2: Giving it a voice
 
@@ -91,7 +91,7 @@ Then open <http://localhost:8000>. The pond loads three.js from a CDN, so you'll
 | What you want to change | Where to look |
 | --- | --- |
 | Answers to questions | [`data/replies.json`](data/replies.json) |
-| Which questions match which answer | the `topicRules` list in [`app.js`](app.js) |
+| Which questions match which answer | the `topicRules` list in [`js/app.js`](js/app.js) |
 | Suggested question buttons | [`data/suggestions.json`](data/suggestions.json) |
 | Footer jokes | [`data/terminal-jokes.json`](data/terminal-jokes.json) |
 | Project cards | the Projects section in [`index.html`](index.html) |
@@ -102,8 +102,10 @@ Then open <http://localhost:8000>. The pond loads three.js from a CDN, so you'll
 
 ```
 index.html     the page: welcome, chat, projects, pond invitation, pond, footer
-styles.css     all the styling
-app.js         question matching, voice in and out, footer terminal
+css/           styles.css: all the styling
+js/            app.js: question matching, voice in and out, footer terminal
+               banner.js: the pixel portrait animation in the banner
+               reveal.js: sections animating in as you scroll
 data/          replies, suggested questions and footer jokes (JSON)
 audio/         voice replies (audio/replies/), Malayalam easter-egg clip, pond splash
 tools/         script that regenerates the voice replies

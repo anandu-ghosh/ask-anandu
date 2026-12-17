@@ -40,44 +40,105 @@ body {
   inset: 0 auto 0 0;
   width: 49%;
   overflow: hidden;
-  animation: welcome-enter 0.8s ease-out both;
+  --portrait-opacity: 0.48;
 }
 
-.welcome-portrait img {
+.welcome-portrait img,
+.portrait-pixels {
   display: block;
   width: 100%;
   height: 100%;
+  filter: grayscale(1) sepia(0.7) hue-rotate(85deg) saturate(0.85) brightness(0.72);
+  opacity: var(--portrait-opacity);
+  mask-image: linear-gradient(to right, #000 72%, transparent);
+}
+
+.welcome-portrait img {
   object-fit: cover;
   object-position: center 18%;
-  filter: grayscale(1) sepia(0.7) hue-rotate(85deg) saturate(0.85) brightness(0.72);
-  opacity: 0.48;
-  mask-image: linear-gradient(to right, #000 72%, transparent);
-  transition: transform 0.45s ease;
+  /* hidden until banner.js has built it from pixels; shown anyway if the script never runs */
+  opacity: 0;
+  animation: portrait-fallback 0.6s 2.5s ease-out forwards;
+  transform-origin: center 35%;
+  transition:
+    transform 0.6s ease,
+    opacity 0.5s ease;
+}
+
+.welcome-portrait.is-assembling img {
+  animation: none;
+}
+
+.welcome-portrait.is-assembled img {
+  animation: none;
+  opacity: var(--portrait-opacity);
+}
+
+/* the pixel canvas sits on top of the image while it assembles */
+.portrait-pixels {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.portrait-pixels.is-done {
+  opacity: 0;
+}
+
+@keyframes portrait-fallback {
+  to {
+    opacity: var(--portrait-opacity);
+  }
 }
 
 .welcome-copy {
   position: relative;
   grid-column: 2;
-  animation: welcome-enter 0.8s 0.12s ease-out both;
+}
+
+/* each line of the banner text slides in from the right, one after another,
+   while the portrait assembles from the left */
+.welcome-copy > * {
+  animation: welcome-from-right 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.welcome-copy > :nth-child(1) {
+  animation-delay: 0.25s;
+}
+.welcome-copy > :nth-child(2) {
+  animation-delay: 0.4s;
+}
+.welcome-copy > :nth-child(3) {
+  animation-delay: 0.55s;
+}
+.welcome-copy > :nth-child(4) {
+  animation-delay: 0.7s;
+}
+.welcome-copy > :nth-child(5) {
+  animation-delay: 0.85s;
 }
 .welcome-copy h1 {
   font-size: clamp(3rem, 7vw, 7.5rem);
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .welcome-portrait:hover img {
-    transform: translate(0.55rem, -0.5rem) rotate(-3deg) scale(1.04);
+  /* standard hover: a gentle zoom that also brightens the portrait a little */
+  .welcome-portrait.is-assembled:hover img {
+    transform: scale(1.03);
+    opacity: calc(var(--portrait-opacity) + 0.12);
   }
 }
 
-@keyframes welcome-enter {
+@keyframes welcome-from-right {
   from {
-    opacity: 0.75;
-    transform: translateY(1rem);
+    opacity: 0;
+    transform: translateX(min(40vw, 22rem));
+    filter: blur(6px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateX(0);
+    filter: blur(0);
   }
 }
 
@@ -96,14 +157,18 @@ body {
     position: relative;
     width: 100%;
     height: clamp(13rem, 49svh, 27rem);
+    --portrait-opacity: 0.8;
+  }
+
+  .welcome-portrait img,
+  .portrait-pixels {
+    filter: grayscale(0.35) brightness(0.85);
+    mask-image: linear-gradient(to bottom, #000 74%, transparent);
   }
 
   .welcome-portrait img {
     object-fit: contain;
     object-position: left bottom;
-    opacity: 0.8;
-    filter: grayscale(0.35) brightness(0.85);
-    mask-image: linear-gradient(to bottom, #000 74%, transparent);
   }
 
   .welcome-copy {
@@ -202,7 +267,7 @@ button {
   padding: 0.95rem 1.8rem;
   box-shadow: 0 0 0 4px rgba(108, 192, 112, 0.15);
 }
-#mic[aria-pressed='true'] {
+#mic.is-listening {
   background: #8a3930;
 }
 button:disabled {
@@ -265,6 +330,31 @@ button:disabled {
 label {
   display: block;
   margin-bottom: 0.35rem;
+}
+.field-hint {
+  margin: 0.5rem 0 0;
+  color: #b9cdc3;
+  font-size: 0.875rem;
+}
+
+/* Skip link: hidden until it receives keyboard focus */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 100;
+  padding: 0.7rem 1.1rem;
+  border-radius: 0.5rem;
+  background: #fffdf7;
+  color: #0d2621;
+  font-weight: 600;
+  translate: 0 -200%;
+}
+.skip-link:focus {
+  translate: 0 0;
+}
+main:focus {
+  outline: none;
 }
 #suggestions {
   display: flex;
@@ -451,7 +541,8 @@ input::placeholder {
   margin-left: 0.1em;
   vertical-align: text-bottom;
   background: #b7dfad;
-  animation: cursor-blink 1s steps(1) infinite;
+  /* blinks for 5 seconds, then stays solid (Section 508: no endless flashing or movement) */
+  animation: cursor-blink 1s steps(1) 5;
 }
 
 @keyframes cursor-blink {
@@ -479,7 +570,7 @@ input::placeholder {
   margin: 0;
   color: #d6e6dd;
 }
-.footer-credit span {
+.footer-credit > span {
   display: block;
   color: #9fb8ad;
   font-size: 0.9rem;
@@ -493,8 +584,11 @@ input::placeholder {
   html {
     scroll-behavior: auto;
   }
-  .welcome-portrait,
-  .welcome-copy,
+  .welcome-portrait img {
+    opacity: var(--portrait-opacity);
+  }
+  .welcome-portrait img,
+  .welcome-copy > *,
   .scroll-link span,
   .cursor {
     animation: none;
@@ -507,7 +601,7 @@ input::placeholder {
   .project-card:hover {
     transform: none;
   }
-  .welcome-portrait:hover img {
+  .welcome-portrait.is-assembled:hover img {
     transform: none;
   }
 }
@@ -527,6 +621,7 @@ input::placeholder {
 }
 
 .pond-invite {
+  overflow-x: clip; /* text waiting to slide in from the right must not widen the page */
   padding: clamp(3rem, 8vw, 6rem) clamp(1rem, 4vw, 3rem) clamp(2rem, 5vw, 3.5rem);
   background: radial-gradient(ellipse at 50% 0%, #0f3448, #02060c 75%);
   color: #fffdf7;
@@ -565,7 +660,7 @@ input::placeholder {
 /* Banner: role line, lead text and call-to-action buttons */
 .welcome-role {
   margin: 0 0 0.75rem;
-  color: #b7dfad;
+  color: #cdeac4;
   font-size: 0.9rem !important;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -611,7 +706,7 @@ input::placeholder {
   transform: translateY(-2px);
 }
 .welcome-invite {
-  color: #c4d6cc;
+  color: #d6e6dd;
   font-size: 0.95rem !important;
 }
 @media (prefers-reduced-motion: reduce) {
