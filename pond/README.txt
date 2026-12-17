@@ -23,7 +23,10 @@ LIVE WEATHER  The pond finds your city from your IP address (ipwho.is, or geojs.
         (weather: clear, cloudy, fog, drizzle, rain, snow, storm).
 
 CONTROLS
-  Time slider, Live time, Time-lapse, Rain, Live weather on/off (bottom panel)
+  Time slider, Live time, Time-lapse (bottom panel)
+  Weather buttons: Rain, Snow, Wind, Fog, Freeze. Each switches its effect on or off on
+    top of the live weather; choosing a city or My location returns to the real weather
+  Weather card (top left): city search, My location, Live weather on/off
   Zoom: mouse wheel, pinch, or the + / - buttons (top right)
   Full screen button (right side, below zoom)
   Drag outside the pond to look around

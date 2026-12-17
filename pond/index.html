@@ -170,6 +170,14 @@
         justify-content: center;
         flex-wrap: wrap;
       }
+      #panel .wx-row {
+        margin-top: 6px;
+      }
+      #panel button[aria-pressed='true'] {
+        background: rgba(58, 168, 216, 0.85);
+        color: #02101c;
+        border-color: #bff0ff;
+      }
       #panel button {
         background: rgba(20, 70, 110, 0.8);
         color: #d6f3ff;
@@ -262,7 +270,13 @@
       <div class="row">
         <button id="live">🕒 Live time</button>
         <button id="play">⏩ Time-lapse</button>
-        <button id="rainb">🌧 Rain</button>
+      </div>
+      <div class="row wx-row" role="group" aria-label="Weather effects">
+        <button id="rainb" aria-pressed="false">🌧 Rain</button>
+        <button id="snowb" aria-pressed="false">❄️ Snow</button>
+        <button id="windb" aria-pressed="false">💨 Wind</button>
+        <button id="fogb" aria-pressed="false">🌫 Fog</button>
+        <button id="iceb" aria-pressed="false">🧊 Freeze</button>
       </div>
     </div>
     <div id="hint">
@@ -1760,7 +1774,12 @@
         lastPhase = '',
         lastRT = -1,
         rainAcc = 0,
-        lastCardT = -9;
+        lastCardT = -9,
+        fogT = 0,
+        snowT = 0,
+        windT = 0.15,
+        iceT = 0,
+        lastBtnKey = '';
       const tmEl = document.getElementById('tm'),
         clockEl = document.getElementById('clock'),
         playBtn = document.getElementById('play'),
@@ -1797,6 +1816,12 @@
 
       // ---- live weather: city from the visitor's IP address, current conditions from Open-Meteo ----
       const wx = { on: true, ok: false, place: null, temp: 18, wind: 0, dir: 0, code: -1, vis: 1e5 };
+      // Panel buttons override the live weather (null = follow live weather) until a city is chosen,
+      // My location is pressed or live weather is toggled.
+      let userSnow = null,
+        userWind = null,
+        userFog = null,
+        userIce = null;
       let userRain = null, // the Rain button overrides live rain until live weather is toggled
         fogF = 0,
         snowF = 0,
@@ -2006,7 +2031,11 @@
       }
 
       // picking a city jumps the pond to that city's current time
+      function clearOverrides() {
+        userRain = userSnow = userWind = userFog = userIce = null;
+      }
       function followLiveClock() {
+        clearOverrides();
         manual = false;
         playing = false;
         playBtn.textContent = '⏩ Time-lapse';
@@ -2114,7 +2143,7 @@
       };
       wxBtn.onclick = () => {
         wx.on = !wx.on;
-        userRain = null;
+        clearOverrides();
         wxBtn.textContent = wx.on ? 'Live weather: on' : 'Live weather: off';
         wxBtn.setAttribute('aria-pressed', String(wx.on));
         showWeather();
@@ -2176,7 +2205,9 @@
       rainBtn.onclick = () => {
         const tt = clock.getElapsedTime();
         if (liveWx()) {
-          userRain = !rainT;
+          userRain = !(rainT > 0);
+          computeTargets();
+          updateButtons();
           return;
         }
         if (rainT) {
@@ -2187,7 +2218,64 @@
           rainT = 1;
           rainEnd = 0;
         }
+        updateButtons();
       };
+      const snowBtn = document.getElementById('snowb'),
+        windBtn = document.getElementById('windb'),
+        fogBtn = document.getElementById('fogb'),
+        iceBtn = document.getElementById('iceb');
+      // Effect targets: a panel button override wins, otherwise the live weather decides.
+      function computeTargets() {
+        const live = liveWx(),
+          temp = live ? wx.temp : 18;
+        if (live)
+          rainT =
+            userRain !== null
+              ? +userRain
+              : isRain(wx.code) && !isSnow(wx.code)
+                ? (RAIN_I[wx.code] ?? 0.7)
+                : 0;
+        fogT =
+          userFog !== null
+            ? +userFog
+            : live
+              ? isFog(wx.code)
+                ? 1
+                : wx.vis < 1000
+                  ? 0.9
+                  : wx.vis < 4000
+                    ? 0.4
+                    : 0
+              : 0;
+        snowT = userSnow !== null ? +userSnow : live && isSnow(wx.code) ? (SNOW_I[wx.code] ?? 0.7) : 0;
+        windT = userWind !== null ? (userWind ? 0.85 : 0.05) : live ? Math.min(1, wx.wind / 45) : 0.15;
+        iceT = userIce !== null ? +userIce : temp <= 0 ? 1 : 0;
+        if (snowT > 0.3 && userRain !== true) rainT = 0; // snow replaces rain
+      }
+      function updateButtons() {
+        const key = [rainT > 0, snowT > 0.3, windT > 0.5, fogT > 0.3, iceT > 0.5].join();
+        if (key === lastBtnKey) return;
+        lastBtnKey = key;
+        const setBtn = (el, on, onText, offText) => {
+          el.textContent = on ? onText : offText;
+          el.setAttribute('aria-pressed', String(on));
+        };
+        setBtn(rainBtn, rainT > 0, '🌧 Stop rain', '🌧 Rain');
+        setBtn(snowBtn, snowT > 0.3, '❄️ Stop snow', '❄️ Snow');
+        setBtn(windBtn, windT > 0.5, '💨 Calm wind', '💨 Wind');
+        setBtn(fogBtn, fogT > 0.3, '🌫 Clear fog', '🌫 Fog');
+        setBtn(iceBtn, iceT > 0.5, '🧊 Thaw', '🧊 Freeze');
+      }
+      // each click updates the effect and its button right away
+      const toggle = (apply) => () => {
+        apply();
+        computeTargets();
+        updateButtons();
+      };
+      snowBtn.onclick = toggle(() => (userSnow = !(snowT > 0.3)));
+      windBtn.onclick = toggle(() => (userWind = !(windT > 0.5)));
+      fogBtn.onclick = toggle(() => (userFog = !(fogT > 0.3)));
+      iceBtn.onclick = toggle(() => (userIce = !(iceT > 0.5)));
       function getHour(dt) {
         if (playing) {
           hourManual = (hourManual + dt * 0.35) % 24;
@@ -2204,13 +2292,6 @@
         lastW = t;
         const live = liveWx();
         if (live) {
-          // live weather decides rain, snow, fog, wind and the water's temperature look
-          rainT =
-            userRain !== null
-              ? +userRain
-              : isRain(wx.code) && !isSnow(wx.code)
-                ? (RAIN_I[wx.code] ?? 0.7)
-                : 0;
           rainEnd = 0;
         } else if (rainEnd === 0 && rainT === 0 && t > nextRain) {
           rainT = 1;
@@ -2222,10 +2303,11 @@
         }
         const temp = live ? wx.temp : 18,
           ease = Math.min(1, dt * 0.5);
-        fogF += ((live ? (isFog(wx.code) ? 1 : wx.vis < 1000 ? 0.9 : wx.vis < 4000 ? 0.4 : 0) : 0) - fogF) * ease;
-        snowF += ((live && isSnow(wx.code) ? (SNOW_I[wx.code] ?? 0.7) : 0) - snowF) * ease;
-        windK += ((live ? Math.min(1, wx.wind / 45) : 0.15) - windK) * ease;
-        iceF += ((temp <= 0 ? 1 : 0) - iceF) * Math.min(1, dt * 0.25);
+        computeTargets();
+        fogF += (fogT - fogF) * ease;
+        snowF += (snowT - snowF) * ease;
+        windK += (windT - windK) * ease;
+        iceF += (iceT - iceF) * Math.min(1, dt * 0.25);
         coldF += ((temp <= 0 ? 0 : sstep(12, 3, temp)) - coldF) * ease;
         hotF += (sstep(28, 36, temp) - hotF) * ease;
         // snow settles slowly while it snows and melts once it is above freezing
@@ -2248,10 +2330,7 @@
         }
         boltMesh.visible = flash > 0.04;
         boltMesh.material.opacity = Math.min(1, flash * 1.4);
-        if (rainT !== lastRT) {
-          lastRT = rainT;
-          rainBtn.textContent = rainT ? '☀️ Stop rain' : '🌧 Rain';
-        }
+        updateButtons();
         const h = getHour(dt);
         if (!manual || playing) tmEl.value = h;
         const s = Math.sin((Math.PI * (h - 6)) / 12);
@@ -2454,8 +2533,7 @@
           if (windGain) windGain.gain.setTargetAtTime(0.05 * windK * windK, now, 1);
         }
         // the hint follows day/night and the live weather (frozen pond, snow, fog)
-        const frozen = live && wx.temp <= 0,
-          wxKey = frozen ? 'i' : live && isSnow(wx.code) ? 's' : live && isFog(wx.code) ? 'f' : '',
+        const wxKey = iceT > 0.5 ? 'i' : snowT > 0.3 ? 's' : fogT > 0.3 ? 'f' : '',
           phase = (nightF > 0.5 ? 'n' : 'd') + wxKey;
         if (zoomOn && zoomP >= 1 && phase !== lastPhase) {
           lastPhase = phase;
@@ -2463,7 +2541,7 @@
           const night = phase[0] === 'n';
           const lines = {
             i: ['🧊 The pond is frozen · touch the ice to see a faint glow beneath', '#d6ecff'],
-            s: ['❄️ Snow is falling where you are · touch the water to make it glow', '#eef6ff'],
+            s: ['❄️ Snow is falling · touch the water to make it glow', '#eef6ff'],
             f: ['🌫 Fog has rolled in · touch the water to light it up', '#dde6ea'],
           };
           const [text, color] =

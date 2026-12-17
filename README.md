@@ -45,6 +45,8 @@ The pond also follows **your city's live weather**. It finds your city from your
 
 A weather card in the top-left corner shows the city, temperature, conditions, wind and how the water looks. Type any city there (add the country if the name is shared, like `Kochi, India` or `Portland, USA`). The page explains what went wrong if the name is empty, invalid or can't be found, and it remembers your choice. **My location** switches back to automatic.
 
+Want to play weather god? The panel at the bottom has **🌧 Rain, ❄️ Snow, 💨 Wind, 🌫 Fog and 🧊 Freeze** buttons. Each one switches its effect on or off, on top of the live weather. Choosing a city, pressing **My location** or switching live weather off and on goes back to the real weather.
+
 Want to see snow in Mumbai? Open `pond/index.html?weather=snow&temp=-3&wind=20`. The options are `weather` (clear, cloudy, fog, drizzle, rain, snow or storm), `temp` in °C and `wind` in km/h.
 
 ### Chapter 5: The footer that tells jokes
