@@ -34,6 +34,18 @@ Every developer needs somewhere quiet to debug their thoughts. So at the bottom 
 
 Touch the water and you'll hear a real splash. Drag the time slider to travel through the day.
 
+The pond also follows **your city's live weather**. It finds your city from your IP address (no permission pop-up), then asks Open-Meteo for the current conditions:
+
+- 🌫 **Fog** rolls in when it's foggy outside
+- ❄️ **Snow** falls, drifts with the wind and slowly covers the ground
+- 🌧 **Rain** follows the real rain, with lightning only in real thunderstorms
+- 💨 **Wind** bends the reeds, ruffles the water and slants the rain
+- 🌡 **Temperature** changes the water: colder and bluer when it's cold, warmer and greener when it's hot, and **frozen solid** below 0 °C
+
+A weather card in the top-left corner shows the city, temperature, conditions, wind and how the water looks. Type any city there (add the country if the name is shared, like `Kochi, India` or `Portland, USA`). The page explains what went wrong if the name is empty, invalid or can't be found, and it remembers your choice. **My location** switches back to automatic.
+
+Want to see snow in Mumbai? Open `pond/index.html?weather=snow&temp=-3&wind=20`. The options are `weather` (clear, cloudy, fog, drizzle, rain, snow or storm), `temp` in °C and `wind` in km/h.
+
 ### Chapter 5: The footer that tells jokes
 
 Scroll all the way down and you'll find a tiny terminal. Press **Run another command** and it types something like:
@@ -101,6 +113,7 @@ pond/          the 3D bioluminescent pond
 - Speech recognition and speech voices depend on your browser. Chrome and Edge work best.
 - Inside the pond, the mouse wheel zooms the pond, not the page. Scroll with the scrollbar or keyboard to leave.
 - Personal details such as phone number, address and email are deliberately not answered.
+- For live weather, each visitor's browser sends a request to [ipwho.is](https://ipwho.is) (or [geojs.io](https://www.geojs.io) as a fallback), which sees their IP address and estimates their city. The rounded coordinates then go to [Open-Meteo](https://open-meteo.com). Nothing is stored. A city you type is looked up with Open-Meteo's geocoding service and saved only in your own browser. Press **Live weather: off** in the pond to stop using it.
 
 ---
 
