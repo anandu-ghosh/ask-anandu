@@ -14,7 +14,7 @@ If you're here to read code, welcome. If you're here for the story, read on.
 
 A CV is a wall of text. Nobody reads walls of text. So the idea was simple: a page where you can **ask Anandu questions**, by typing or by voice, and get an answer read back to you.
 
-No backend. No database. No AI model behind the scenes. Just a small set of patterns in [`app.js`](app.js) that recognize what you're asking ("Where do you work?", "Do you know Laravel?", "What are your hobbies?") and match it to a reply in [`profile.js`](profile.js). It's honest, it's fast, and it runs anywhere a static file can.
+No backend. No database. No AI model behind the scenes. Just a small set of patterns in [`app.js`](app.js) that recognize what you're asking ("Where do you work?", "Do you know Laravel?", "What are your hobbies?") and match it to a reply in [`data/replies.json`](data/replies.json). It's honest, it's fast, and it runs anywhere a static file can.
 
 ### Chapter 2: Giving it a voice
 
@@ -90,12 +90,12 @@ Then open <http://localhost:8000>. The pond loads three.js from a CDN, so you'll
 
 | What you want to change | Where to look |
 | --- | --- |
-| Answers to questions | [`profile.js`](profile.js) |
+| Answers to questions | [`data/replies.json`](data/replies.json) |
 | Which questions match which answer | the `topicRules` list in [`app.js`](app.js) |
-| Suggested question buttons | `#suggestions` in [`index.html`](index.html) |
-| Footer jokes | the `terminalJokes` list at the end of [`app.js`](app.js) |
+| Suggested question buttons | [`data/suggestions.json`](data/suggestions.json) |
+| Footer jokes | [`data/terminal-jokes.json`](data/terminal-jokes.json) |
 | Project cards | the Projects section in [`index.html`](index.html) |
-| The pond | [`pond/index.html`](pond/index.html) (see [`pond/README.txt`](pond/README.txt)) |
+| The pond | [`pond/pond.js`](pond/pond.js), [`pond/pond.css`](pond/pond.css) and weather labels in [`pond/data/weather.json`](pond/data/weather.json) (see [`pond/README.txt`](pond/README.txt)) |
 | Voice recordings | after changing a reply, run `cd tools && npm install && npm run voices` (or `npm run voices -- bio interests` for just some). This sends the reply text to Microsoft's online text-to-speech service. |
 
 ## What's inside
@@ -104,11 +104,11 @@ Then open <http://localhost:8000>. The pond loads three.js from a CDN, so you'll
 index.html     the page: welcome, chat, projects, pond invitation, pond, footer
 styles.css     all the styling
 app.js         question matching, voice in and out, footer terminal
-profile.js     every reply the page can give
+data/          replies, suggested questions and footer jokes (JSON)
 audio/         voice replies (audio/replies/), Malayalam easter-egg clip, pond splash
 tools/         script that regenerates the voice replies
 images/        portrait and project images
-pond/          the 3D bioluminescent pond
+pond/          the 3D bioluminescent pond (index.html, pond.css, pond.js, data/weather.json)
 ```
 
 ## A few honest notes

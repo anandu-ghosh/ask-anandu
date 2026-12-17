@@ -9,6 +9,43 @@ let activeAudio;
 let listening = false;
 let consecutiveUnknown = 0;
 
+// Static content lives in data/*.json. Bump DATA_VERSION when it changes so browsers reload it.
+const DATA_VERSION = '20261217';
+let replies = {};
+let terminalJokes = [];
+
+async function loadJSON(path) {
+  const response = await fetch(`${path}?v=${DATA_VERSION}`);
+  if (!response.ok) throw new Error(`${path}: ${response.status}`);
+  return response.json();
+}
+
+function renderSuggestions(list) {
+  const box = el('suggestions');
+  box.replaceChildren(
+    ...list.map((text) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.textContent = text;
+      return button;
+    }),
+  );
+}
+
+const dataReady = Promise.all([
+  loadJSON('data/replies.json'),
+  loadJSON('data/suggestions.json'),
+  loadJSON('data/terminal-jokes.json'),
+])
+  .then(([loadedReplies, suggestions, jokes]) => {
+    replies = loadedReplies;
+    terminalJokes = jokes;
+    renderSuggestions(suggestions);
+  })
+  .catch(() => {
+    statusLine.textContent = 'Sorry, the answers could not load. Please refresh the page.';
+  });
+
 // Ordered topic rules: the first pattern that matches wins, so specific topics come before general ones.
 const topicRules = [
   [
@@ -247,10 +284,14 @@ async function playReply(reply) {
 }
 
 function ask(text) {
+  if (!replies.unknown) {
+    statusLine.textContent = 'Still loading the answers. Please try again in a moment.';
+    return;
+  }
   const topic = classify(text);
   consecutiveUnknown = topic === 'unknown' ? consecutiveUnknown + 1 : 0;
   // Fall back to the unknown reply so an answer always appears, even if a topic has no reply.
-  const reply = profile[consecutiveUnknown === 2 ? 'repeatedUnknown' : topic] ?? profile.unknown;
+  const reply = replies[consecutiveUnknown === 2 ? 'repeatedUnknown' : topic] ?? replies.unknown;
   const exchange = el('exchange').content.cloneNode(true);
   exchange.querySelector('.visitor p').textContent = text;
   const answer = exchange.querySelector('.assistant p');
@@ -321,21 +362,7 @@ if (Recognition) {
     'Voice input is unavailable in this browser. You can type your question.';
 }
 
-// Footer terminal: each click types a random joke command and its output.
-const terminalJokes = [
-  ['git status', 'Working tree clean. Coffee mug empty.'],
-  ['npm install motivation', 'added 1 package. Found 0 vulnerabilities and 1 deadline.'],
-  ['php artisan make:coffee --strong', 'Coffee created successfully. Developer resumed.'],
-  ['git commit -m "final-final-v2"', '1 file changed. Nothing else did.'],
-  ['deploy --friday-evening', 'Deployment cancelled. Weekend protected.'],
-  ['meditate --duration=10m', 'Mind cleared. 37 browser tabs still open.'],
-  ['rm -rf stress/', 'Permission denied. Try meditate instead.'],
-  ['travel --to=mountains', 'Out of office. The code can wait; the mountains won’t.'],
-  ['ping inner-peace', 'Reply from inner-peace: time=10 breaths. 0% packet loss.'],
-  ['ask-anandu --why-pond', 'Every developer needs a quiet place to debug their thoughts.'],
-  ['sudo fix-all-bugs', 'anandu is not in the sudoers file. This incident will be reported to QA.'],
-  ['chai --refill', 'Chai refilled. Productivity +300%. Focus restored.'],
-];
+// Footer terminal: each click types a random joke command and its output (data/terminal-jokes.json).
 const termCmd = el('term-cmd');
 const termOut = el('term-out');
 const termRun = el('term-run');
@@ -344,11 +371,12 @@ if (termCmd && termOut && termRun) {
   let jokeIndex = 0;
   let typing;
   termRun.addEventListener('click', () => {
+    if (!terminalJokes.length) return;
     clearInterval(typing);
     jokeIndex =
       (jokeIndex + 1 + Math.floor(Math.random() * (terminalJokes.length - 1))) %
       terminalJokes.length;
-    const [command, output] = terminalJokes[jokeIndex];
+    const { command, output } = terminalJokes[jokeIndex];
     termOut.textContent = '';
     if (reduceMotion.matches) {
       termCmd.textContent = command;

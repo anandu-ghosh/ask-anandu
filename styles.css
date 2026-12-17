@@ -279,7 +279,9 @@ label {
   background: rgba(255, 253, 247, 0.04);
   color: #d6e6dd;
   font-size: 0.9rem;
-  transition: background 0.2s, border-color 0.2s;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
 }
 #suggestions button:hover {
   border-color: #b7dfad;
@@ -326,7 +328,9 @@ input::placeholder {
   border-radius: 1rem;
   background: #133830;
   color: #d6e6dd;
-  transition: transform 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease;
 }
 .project-card:hover {
   transform: translateY(-4px);
@@ -586,7 +590,9 @@ input::placeholder {
   border-radius: 2rem;
   font-weight: 600;
   text-decoration: none;
-  transition: background 0.2s, transform 0.2s;
+  transition:
+    background 0.2s,
+    transform 0.2s;
 }
 .btn-primary {
   background: #b7dfad;

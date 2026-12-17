@@ -1,0 +1,170 @@
+{
+  "weatherCodes": {
+    "0": {
+      "icon": "☀️",
+      "label": "Clear"
+    },
+    "1": {
+      "icon": "🌤",
+      "label": "Mostly clear"
+    },
+    "2": {
+      "icon": "⛅",
+      "label": "Partly cloudy"
+    },
+    "3": {
+      "icon": "☁️",
+      "label": "Overcast"
+    },
+    "45": {
+      "icon": "🌫",
+      "label": "Fog"
+    },
+    "48": {
+      "icon": "🌫",
+      "label": "Freezing fog"
+    },
+    "51": {
+      "icon": "🌦",
+      "label": "Light drizzle"
+    },
+    "53": {
+      "icon": "🌦",
+      "label": "Drizzle"
+    },
+    "55": {
+      "icon": "🌧",
+      "label": "Heavy drizzle"
+    },
+    "56": {
+      "icon": "🌧",
+      "label": "Freezing drizzle"
+    },
+    "57": {
+      "icon": "🌧",
+      "label": "Freezing drizzle"
+    },
+    "61": {
+      "icon": "🌧",
+      "label": "Light rain"
+    },
+    "63": {
+      "icon": "🌧",
+      "label": "Rain"
+    },
+    "65": {
+      "icon": "🌧",
+      "label": "Heavy rain"
+    },
+    "66": {
+      "icon": "🌧",
+      "label": "Freezing rain"
+    },
+    "67": {
+      "icon": "🌧",
+      "label": "Freezing rain"
+    },
+    "71": {
+      "icon": "🌨",
+      "label": "Light snow"
+    },
+    "73": {
+      "icon": "🌨",
+      "label": "Snow"
+    },
+    "75": {
+      "icon": "❄️",
+      "label": "Heavy snow"
+    },
+    "77": {
+      "icon": "🌨",
+      "label": "Snow grains"
+    },
+    "80": {
+      "icon": "🌦",
+      "label": "Rain showers"
+    },
+    "81": {
+      "icon": "🌧",
+      "label": "Rain showers"
+    },
+    "82": {
+      "icon": "⛈",
+      "label": "Violent showers"
+    },
+    "85": {
+      "icon": "🌨",
+      "label": "Snow showers"
+    },
+    "86": {
+      "icon": "❄️",
+      "label": "Heavy snow showers"
+    },
+    "95": {
+      "icon": "⛈",
+      "label": "Thunderstorm"
+    },
+    "96": {
+      "icon": "⛈",
+      "label": "Thunderstorm with hail"
+    },
+    "99": {
+      "icon": "⛈",
+      "label": "Thunderstorm with hail"
+    }
+  },
+  "rainIntensity": {
+    "51": 0.3,
+    "53": 0.45,
+    "55": 0.65,
+    "56": 0.45,
+    "57": 0.65,
+    "61": 0.5,
+    "63": 0.75,
+    "65": 1,
+    "66": 0.55,
+    "67": 0.9,
+    "80": 0.55,
+    "81": 0.8,
+    "82": 1,
+    "95": 1,
+    "96": 1,
+    "99": 1
+  },
+  "snowIntensity": {
+    "71": 0.45,
+    "73": 0.75,
+    "75": 1,
+    "77": 0.35,
+    "85": 0.65,
+    "86": 1
+  },
+  "countryAliases": {
+    "usa": "us",
+    "u.s.a": "us",
+    "u.s": "us",
+    "america": "us",
+    "united states of america": "us",
+    "uk": "gb",
+    "u.k": "gb",
+    "england": "gb",
+    "britain": "gb",
+    "great britain": "gb",
+    "scotland": "gb",
+    "wales": "gb",
+    "uae": "ae",
+    "emirates": "ae",
+    "holland": "nl",
+    "south korea": "kr",
+    "korea": "kr"
+  },
+  "previewCodes": {
+    "clear": 0,
+    "cloudy": 3,
+    "fog": 45,
+    "drizzle": 53,
+    "rain": 63,
+    "snow": 73,
+    "storm": 95
+  }
+}

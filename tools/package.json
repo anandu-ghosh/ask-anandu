@@ -2,7 +2,7 @@
   "name": "ask-anandu-tools",
   "private": true,
   "type": "module",
-  "description": "Generates the recorded voice replies in audio/replies/ from profile.js",
+  "description": "Generates the recorded voice replies in audio/replies/ from data/replies.json",
   "scripts": {
     "voices": "node generate-voices.mjs"
   },

@@ -1,11 +1,10 @@
-// Generates one MP3 per English reply in profile.js, spoken by a male neural voice.
+// Generates one MP3 per English reply in data/replies.json, spoken by a male neural voice.
 // Usage: cd tools && npm install && npm run voices            (all replies)
 //        npm run voices -- bio hobbies                         (only the named replies)
 // Note: the reply text is sent to Microsoft's online text-to-speech service.
 import { readFile, mkdir, rm } from 'node:fs/promises';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import ffmpeg from 'ffmpeg-static';
@@ -19,8 +18,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const outDir = path.join(root, 'audio', 'replies');
 const tmpDir = path.join(root, 'tools', '.tmp');
 
-const source = await readFile(path.join(root, 'profile.js'), 'utf8');
-const profile = vm.runInNewContext(`${source}; profile`);
+const profile = JSON.parse(await readFile(path.join(root, 'data', 'replies.json'), 'utf8'));
 const only = process.argv.slice(2);
 const topics = Object.entries(profile).filter(
   ([key, reply]) => !reply.lang && (!only.length || only.includes(key)),
@@ -66,9 +64,21 @@ for (const [key, reply] of topics) {
   const audioFilePath = await synthesize(speakable(reply.text), raw);
   const out = path.join(outDir, `${key}.mp3`);
   await run(ffmpeg, [
-    '-hide_banner', '-loglevel', 'error', '-y', '-i', audioFilePath,
-    '-af', 'silenceremove=start_periods=1:start_threshold=-45dB,highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur=0.2',
-    '-ac', '1', '-ar', '24000', '-b:a', '64k', out,
+    '-hide_banner',
+    '-loglevel',
+    'error',
+    '-y',
+    '-i',
+    audioFilePath,
+    '-af',
+    'silenceremove=start_periods=1:start_threshold=-45dB,highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=7,apad=pad_dur=0.2',
+    '-ac',
+    '1',
+    '-ar',
+    '24000',
+    '-b:a',
+    '64k',
+    out,
   ]);
   console.log(`audio/replies/${key}.mp3`);
 }

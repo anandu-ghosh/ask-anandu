@@ -1,0 +1,50 @@
+[
+  {
+    "command": "git status",
+    "output": "Working tree clean. Coffee mug empty."
+  },
+  {
+    "command": "npm install motivation",
+    "output": "added 1 package. Found 0 vulnerabilities and 1 deadline."
+  },
+  {
+    "command": "php artisan make:coffee --strong",
+    "output": "Coffee created successfully. Developer resumed."
+  },
+  {
+    "command": "git commit -m \"final-final-v2\"",
+    "output": "1 file changed. Nothing else did."
+  },
+  {
+    "command": "deploy --friday-evening",
+    "output": "Deployment cancelled. Weekend protected."
+  },
+  {
+    "command": "meditate --duration=10m",
+    "output": "Mind cleared. 37 browser tabs still open."
+  },
+  {
+    "command": "rm -rf stress/",
+    "output": "Permission denied. Try meditate instead."
+  },
+  {
+    "command": "travel --to=mountains",
+    "output": "Out of office. The code can wait; the mountains won’t."
+  },
+  {
+    "command": "ping inner-peace",
+    "output": "Reply from inner-peace: time=10 breaths. 0% packet loss."
+  },
+  {
+    "command": "ask-anandu --why-pond",
+    "output": "Every developer needs a quiet place to debug their thoughts."
+  },
+  {
+    "command": "sudo fix-all-bugs",
+    "output": "anandu is not in the sudoers file. This incident will be reported to QA."
+  },
+  {
+    "command": "chai --refill",
+    "output": "Chai refilled. Productivity +300%. Focus restored."
+  }
+]

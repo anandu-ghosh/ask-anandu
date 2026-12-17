@@ -1,0 +1,235 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: #02060c;
+  overflow: hidden;
+  font-family: system-ui, sans-serif;
+}
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+#hint {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  text-align: center;
+  color: #8fd8ff;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  opacity: 0.8;
+  pointer-events: none;
+  text-shadow:
+    0 0 8px #0a5,
+    0 1px 3px rgba(0, 0, 0, 0.85);
+}
+#hint .hint-title {
+  font-size: 17px;
+}
+#hint[data-mood='intro'] {
+  color: #ffffff;
+}
+#hint[data-mood='intro'] .hint-title {
+  font-size: 18px;
+}
+#hint[data-mood='night'] {
+  color: #8fd8ff;
+}
+#hint[data-mood='day'] {
+  color: #fff3c0;
+}
+#hint[data-mood='ice'] {
+  color: #d6ecff;
+}
+#hint[data-mood='snow'] {
+  color: #eef6ff;
+}
+#hint[data-mood='fog'] {
+  color: #dde6ea;
+}
+#panel {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px));
+  width: min(92vw, 430px);
+  background: rgba(8, 24, 44, 0.62);
+  border: 1px solid #2f7fa8;
+  border-radius: 14px;
+  padding: 8px 12px;
+  color: #d6f3ff;
+  font-size: 13px;
+  backdrop-filter: blur(4px);
+  z-index: 5;
+  text-align: center;
+  box-sizing: border-box;
+}
+#wxcard {
+  position: fixed;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  left: 12px;
+  z-index: 6;
+  width: min(290px, calc(100vw - 84px));
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 1px solid #2f7fa8;
+  border-radius: 14px;
+  background: rgba(8, 24, 44, 0.7);
+  backdrop-filter: blur(4px);
+  color: #d6f3ff;
+  font-size: 13px;
+  line-height: 1.35;
+}
+#wxcity {
+  font-weight: 600;
+  color: #bff0ff;
+  overflow-wrap: anywhere;
+}
+.wx-main {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 2px 0;
+}
+#wxtemp {
+  font-size: 30px;
+  font-weight: 300;
+  color: #fff;
+}
+#wxdesc {
+  font-size: 14px;
+}
+#wxmeta {
+  color: #a9d6ee;
+  font-size: 12px;
+}
+#wxtime {
+  color: #a9d6ee;
+  font-size: 12px;
+}
+#cityf {
+  display: flex;
+  gap: 6px;
+  margin-top: 8px;
+}
+#city {
+  flex: 1;
+  min-width: 0;
+  padding: 6px 10px;
+  border: 1px solid #3aa8d8;
+  border-radius: 16px;
+  background: rgba(2, 10, 20, 0.6);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+}
+#city::placeholder {
+  color: #7fa9c0;
+}
+#city[aria-invalid='true'] {
+  border-color: #ff8a7a;
+}
+#cityerr {
+  min-height: 0;
+  margin: 4px 2px 0;
+  color: #ffb3a7;
+  font-size: 12px;
+}
+#cityerr:empty {
+  display: none;
+}
+.wx-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+#wxcard button {
+  background: rgba(20, 70, 110, 0.8);
+  color: #d6f3ff;
+  border: 1px solid #3aa8d8;
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#wxcard button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#panel input {
+  width: 100%;
+  margin: 6px 0;
+}
+#panel .row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#panel .wx-row {
+  margin-top: 6px;
+}
+#panel button[aria-pressed='true'] {
+  background: rgba(58, 168, 216, 0.85);
+  color: #02101c;
+  border-color: #bff0ff;
+}
+#panel button {
+  background: rgba(20, 70, 110, 0.8);
+  color: #d6f3ff;
+  border: 1px solid #3aa8d8;
+  border-radius: 16px;
+  padding: 5px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+#fs {
+  position: fixed;
+  right: 12px;
+  top: calc(106px + env(safe-area-inset-top, 0px));
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(10, 40, 70, 0.7);
+  color: #bff0ff;
+  border: 1px solid #3aa8d8;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#zm {
+  position: fixed;
+  right: 12px;
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+#zm button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 22px;
+  line-height: 1;
+  background: rgba(10, 40, 70, 0.7);
+  color: #bff0ff;
+  border: 1px solid #3aa8d8;
+  cursor: pointer;
+  padding: 0;
+}
