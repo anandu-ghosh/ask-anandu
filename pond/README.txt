@@ -32,9 +32,15 @@ CONTROLS
   Drag outside the pond to look around
   Touch the water: ripples, splash sound, fish swim away
   Click or tap once to turn the sound on
+  The man on the far bank (6 am to 6 pm): click him and he cannonballs into
+    the pond, wades back and climbs out. On a frozen pond he slips on the ice.
+    He walks home at 6 pm and comes back in the morning.
 
 FILES
-  index.html                  the whole pond
+  index.html                  the page markup
+  pond.css                    styles
+  pond.js                     the 3D scene, weather and the man by the pond
+  data/weather.json           weather names, icons and strengths
   ../audio/water-splash.wav   water-touch sound, shared with the main site
 
 The pond is the last section of the Ask Anandu page, embedded in an iframe.

@@ -34,44 +34,68 @@
       </svg>
     </button>
     <section id="wxcard" aria-label="Live weather">
-      <div id="wxcity">📍 Finding your local weather…</div>
-      <div class="wx-main">
-        <span id="wxtemp"></span>
+      <!-- the temperature row doubles as the open/close button; on phones the card starts closed -->
+      <button
+        type="button"
+        class="wx-main tile-toggle"
+        id="wxtoggle"
+        aria-expanded="true"
+        aria-controls="wxbody"
+      >
+        <span id="wxtemp">…</span>
         <span id="wxdesc"></span>
-      </div>
-      <div id="wxmeta" aria-live="polite"></div>
-      <div id="wxtime"></div>
-      <form id="cityf" novalidate>
-        <label for="city" class="sr">City</label>
-        <input
-          id="city"
-          type="text"
-          maxlength="60"
-          placeholder="Enter a city, e.g. Kochi, India"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button type="submit" id="citygo">Go</button>
-      </form>
-      <p id="cityerr" role="alert"></p>
-      <div class="wx-actions">
-        <button type="button" id="wxauto">📍 My location</button>
-        <button type="button" id="wxb" aria-pressed="true">Live weather: on</button>
+        <span class="chev" aria-hidden="true"></span>
+        <span class="sr">Show or hide weather details</span>
+      </button>
+      <div id="wxbody">
+        <div id="wxcity">📍 Finding your local weather…</div>
+        <div id="wxmeta" aria-live="polite"></div>
+        <div id="wxtime"></div>
+        <form id="cityf" novalidate>
+          <label for="city" class="sr">City</label>
+          <input
+            id="city"
+            type="text"
+            maxlength="60"
+            placeholder="Enter a city, e.g. Kochi, India"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="submit" id="citygo">Go</button>
+        </form>
+        <p id="cityerr" role="alert"></p>
+        <div class="wx-actions">
+          <button type="button" id="wxauto">📍 My location</button>
+          <button type="button" id="wxb" aria-pressed="true">Live weather: on</button>
+        </div>
       </div>
     </section>
     <div id="panel">
-      <div id="clock">--:--</div>
-      <input id="tm" type="range" min="0" max="24" step="0.02" value="12" />
-      <div class="row">
-        <button id="live">🕒 Live time</button>
-        <button id="play">⏩ Time-lapse</button>
-      </div>
-      <div class="row wx-row" role="group" aria-label="Weather effects">
-        <button id="rainb" aria-pressed="false">🌧 Rain</button>
-        <button id="snowb" aria-pressed="false">❄️ Snow</button>
-        <button id="windb" aria-pressed="false">💨 Wind</button>
-        <button id="fogb" aria-pressed="false">🌫 Fog</button>
-        <button id="iceb" aria-pressed="false">🧊 Freeze</button>
+      <button
+        type="button"
+        class="tile-toggle"
+        id="paneltoggle"
+        aria-expanded="true"
+        aria-controls="panelbody"
+      >
+        <span id="clock">--:--</span>
+        <span class="chev" aria-hidden="true"></span>
+        <span class="sr">Show or hide time and weather controls</span>
+      </button>
+      <div id="panelbody">
+        <label for="tm" class="sr">Time of day</label>
+        <input id="tm" type="range" min="0" max="24" step="0.02" value="12" />
+        <div class="row">
+          <button id="live">🕒 Live time</button>
+          <button id="play">⏩ Time-lapse</button>
+        </div>
+        <div class="row wx-row" role="group" aria-label="Weather effects">
+          <button id="rainb" aria-pressed="false">🌧 Rain</button>
+          <button id="snowb" aria-pressed="false">❄️ Snow</button>
+          <button id="windb" aria-pressed="false">💨 Wind</button>
+          <button id="fogb" aria-pressed="false">🌫 Fog</button>
+          <button id="iceb" aria-pressed="false">🧊 Freeze</button>
+        </div>
       </div>
     </div>
     <div id="hint" data-mood="night">

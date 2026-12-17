@@ -698,6 +698,7 @@ resize();
 // audio
 let ac = null,
   waterSnd = null,
+  jumpSnd = null, // the man's shout as he jumps in
   cicadaMaster = null,
   rainGain = null,
   windGain = null;
@@ -984,17 +985,19 @@ function windSound() {
   s.start();
 }
 // water-touch sound from the main site; falls back to the synthesized plop if it cannot load
-function loadDefaultSound() {
-  fetch('../audio/water-splash.wav')
+function loadSound(url, done) {
+  fetch(url)
     .then((r) => {
       if (!r.ok) throw new Error(r.status);
       return r.arrayBuffer();
     })
     .then((b) => ac.decodeAudioData(b))
-    .then((buf) => {
-      waterSnd = buf;
-    })
+    .then(done)
     .catch(() => {});
+}
+function loadDefaultSound() {
+  loadSound('../audio/water-splash.wav', (buf) => (waterSnd = buf));
+  loadSound('../audio/jump.mp3', (buf) => (jumpSnd = buf));
 }
 // thunder: sharp crack, then a long rolling rumble (delay = seconds after the flash)
 function thunder(delay, v) {
@@ -1194,6 +1197,345 @@ function touch(p, v) {
     }
   }
 }
+// The pond keeper: a man in a blue T-shirt stands by the pond from 6 am until 6 pm.
+// Click him and he cannonballs into the pond, wades back and climbs out.
+// When the pond is frozen he slips on the ice instead.
+const MAN_A = 0.6 + Math.PI + 0.45; // far rim, facing the starting camera view
+const MAN_RIM = R + 0.75; // where he stands
+const MAN_LAND = R - 2.4; // where he lands in the pond
+const MAN_GROUND = -0.1;
+const MAN_FLOOR = -0.92; // standing on the pond floor, chest-deep
+const MAN_ICE = 0.02;
+
+function buildMan() {
+  const mat = (color) =>
+    new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true });
+  const skin = mat(0x8a5a3c),
+    shirt = mat(0x5f8fd0),
+    mundu = mat(0xf6f3ea),
+    kasavu = mat(0xc9a227), // gold border of the mundu
+    dark = mat(0x15110e),
+    white = mat(0xf4efe6);
+  const part = (geo, m, x, y, z, parent) => {
+    const mesh = new THREE.Mesh(geo, m);
+    mesh.position.set(x, y, z);
+    parent.add(mesh);
+    return mesh;
+  };
+  const root = new THREE.Group();
+  const body = new THREE.Group(); // tilts as a whole when he falls on the ice
+  root.add(body);
+
+  // bare legs and sandals swing from the hips, under the mundu
+  const legs = [-1, 1].map((side) => {
+    const hip = new THREE.Group();
+    hip.position.set(side * 0.09, 0.62, 0);
+    part(new THREE.CylinderGeometry(0.06, 0.05, 0.6, 7), skin, 0, -0.3, 0, hip);
+    part(new THREE.BoxGeometry(0.1, 0.035, 0.2), dark, 0, -0.61, 0.04, hip);
+    body.add(hip);
+    return hip;
+  });
+
+  // mundu: a white wrap from the waist to the ankles, with a gold kasavu border
+  const wrap = new THREE.Group();
+  wrap.position.y = 0.63; // hangs from the waist
+  body.add(wrap);
+  part(new THREE.CylinderGeometry(0.19, 0.235, 0.56, 12), mundu, 0, -0.28, 0, wrap);
+  part(new THREE.CylinderGeometry(0.198, 0.198, 0.05, 12), mundu, 0, -0.02, 0, wrap); // waist tuck
+  part(new THREE.CylinderGeometry(0.237, 0.237, 0.035, 12), kasavu, 0, -0.535, 0, wrap); // hem
+  const edge = part(new THREE.BoxGeometry(0.014, 0.52, 0.012), kasavu, 0.07, -0.29, 0.205, wrap);
+  edge.rotation.x = -0.08; // the overlapping front edge, also bordered in gold
+  part(new THREE.CylinderGeometry(0.2, 0.17, 0.52, 9), shirt, 0, 0.88, 0, body);
+  part(new THREE.CylinderGeometry(0.055, 0.06, 0.08, 7), skin, 0, 1.16, 0, body);
+
+  // arms swing from the shoulders
+  const arms = [-1, 1].map((side) => {
+    const shoulder = new THREE.Group();
+    shoulder.position.set(side * 0.25, 1.08, 0);
+    part(new THREE.CylinderGeometry(0.068, 0.062, 0.22, 7), shirt, 0, -0.1, 0, shoulder);
+    part(new THREE.CylinderGeometry(0.048, 0.042, 0.3, 7), skin, 0, -0.35, 0, shoulder);
+    part(new THREE.SphereGeometry(0.05, 7, 6), skin, 0, -0.52, 0, shoulder);
+    body.add(shoulder);
+    return shoulder;
+  });
+
+  // head: round face, wide surprised eyes, raised brows and a thick moustache
+  const head = new THREE.Group();
+  head.position.set(0, 1.3, 0);
+  body.add(head);
+  part(new THREE.SphereGeometry(0.155, 12, 10), skin, 0, 0, 0, head).scale.set(0.95, 1.08, 1);
+  const hair = part(
+    new THREE.SphereGeometry(0.162, 12, 8, 0, Math.PI * 2, 0, Math.PI * 0.36),
+    dark,
+    0,
+    0.03,
+    -0.012,
+    head,
+  );
+  hair.scale.set(1, 1, 1.04);
+  for (const side of [-1, 1]) {
+    part(new THREE.SphereGeometry(0.036, 9, 8), white, side * 0.056, 0.035, 0.128, head);
+    part(new THREE.SphereGeometry(0.017, 7, 6), dark, side * 0.056, 0.035, 0.162, head);
+    const brow = part(
+      new THREE.BoxGeometry(0.075, 0.016, 0.02),
+      dark,
+      side * 0.058,
+      0.088,
+      0.152,
+      head,
+    );
+    brow.rotation.z = side * -0.22; // arched high: the surprised look
+    part(new THREE.SphereGeometry(0.035, 7, 6), skin, side * 0.152, 0.01, 0, head).scale.set(
+      0.5,
+      1,
+      0.8,
+    );
+  }
+  part(new THREE.ConeGeometry(0.026, 0.07, 6).rotateX(Math.PI / 2), skin, 0, -0.005, 0.17, head);
+  part(new THREE.BoxGeometry(0.15, 0.034, 0.04), dark, 0, -0.058, 0.145, head);
+  for (const side of [-1, 1]) {
+    const tip = part(
+      new THREE.BoxGeometry(0.04, 0.03, 0.035),
+      dark,
+      side * 0.082,
+      -0.075,
+      0.135,
+      head,
+    );
+    tip.rotation.z = side * 0.6;
+  }
+  part(new THREE.BoxGeometry(0.06, 0.022, 0.02), white, 0, -0.092, 0.142, head);
+  part(new THREE.BoxGeometry(0.07, 0.018, 0.02), mat(0x4a1c14), 0, -0.11, 0.138, head);
+
+  root.traverse((o) => (o.userData.man = true));
+  return { root, body, legs, arms, head, wrap };
+}
+
+const man = buildMan();
+man.root.scale.setScalar(1.35);
+man.root.visible = false;
+scene.add(man.root);
+const manFaceIn = Math.atan2(-Math.cos(MAN_A), -Math.sin(MAN_A));
+let manPhase = null,
+  manPhaseT = 0,
+  manRippleT = 0;
+
+// each phase moves him along his line to the pond centre: radius r, height y, plus an arc
+const MAN_PHASES = {
+  arrive: { dur: 3, r: [R + 7, MAN_RIM], y: [MAN_GROUND, MAN_GROUND], face: 0, walk: 1 },
+  idle: { dur: Infinity, face: 0 },
+  crouch: { dur: 0.3, face: 0 },
+  jump: { dur: 0.9, r: [MAN_RIM, MAN_LAND], y: [MAN_GROUND, MAN_FLOOR], arc: 1.6, face: 0 },
+  splash: { dur: 0.7, r: [MAN_LAND, MAN_LAND], y: [MAN_FLOOR, -2.2], face: 0 },
+  rise: { dur: 0.7, r: [MAN_LAND, MAN_LAND], y: [-2.2, MAN_FLOOR], face: 0 },
+  turnOut: { dur: 0.6, face: [0, 1] },
+  wade: { dur: 2.8, r: [MAN_LAND, R - 0.35], y: [MAN_FLOOR, MAN_FLOOR], face: 1, walk: 0.6 },
+  climb: { dur: 0.8, r: [R - 0.35, MAN_RIM], y: [MAN_FLOOR, MAN_GROUND], arc: 0.25, face: 1 },
+  iceJump: { dur: 0.9, r: [MAN_RIM, MAN_LAND], y: [MAN_GROUND, MAN_ICE], arc: 1.6, face: 0 },
+  slip: { dur: 1.2, r: [MAN_LAND, MAN_LAND - 1.2], y: [MAN_ICE, MAN_ICE], face: 0 },
+  getUp: { dur: 0.8, face: 0 },
+  iceWalk: { dur: 3, r: [MAN_LAND - 1.2, R - 0.35], y: [MAN_ICE, MAN_ICE], face: 1, walk: 1 },
+  iceStep: { dur: 0.5, r: [R - 0.35, MAN_RIM], y: [MAN_ICE, MAN_GROUND], face: 1, walk: 1 },
+  turnIn: { dur: 0.6, face: [1, 0] },
+  leave: { dur: 3.5, r: [MAN_RIM, R + 8], y: [MAN_GROUND, MAN_GROUND], face: 1, walk: 1 },
+};
+const MAN_NEXT = {
+  arrive: 'idle',
+  crouch: () => (iceF > 0.5 ? 'iceJump' : 'jump'),
+  jump: 'splash',
+  splash: 'rise',
+  rise: 'turnOut',
+  turnOut: 'wade',
+  wade: 'climb',
+  climb: 'turnIn',
+  iceJump: 'slip',
+  slip: 'getUp',
+  getUp: 'turnOut2',
+  turnOut2: 'iceWalk',
+  iceWalk: 'iceStep',
+  iceStep: 'turnIn',
+  turnIn: 'idle',
+  faceAway: 'leave',
+  leave: null,
+};
+MAN_PHASES.turnOut2 = MAN_PHASES.faceAway = MAN_PHASES.turnOut;
+let manR = MAN_RIM,
+  manY = MAN_GROUND;
+
+function manRipple(x, z, strong) {
+  ripples[rp].set(x, z, clock.getElapsedTime());
+  rp = (rp + 1) % N;
+  if (strong) plop(strong);
+}
+
+const JUMP_VOLUME = 0.35; // the shout is kept quieter than the splash
+function manShout() {
+  if (!ac || !jumpSnd) return;
+  const src = ac.createBufferSource(),
+    g = ac.createGain();
+  src.buffer = jumpSnd;
+  g.gain.value = JUMP_VOLUME;
+  src.connect(g).connect(ac.destination);
+  src.start();
+}
+
+function manThud() {
+  if (!ac) return;
+  const t = ac.currentTime,
+    o = ac.createOscillator(),
+    g = ac.createGain();
+  o.frequency.setValueAtTime(140, t);
+  o.frequency.exponentialRampToValueAtTime(45, t + 0.25);
+  g.gain.setValueAtTime(0.35, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + 0.32);
+}
+
+function manGo(name) {
+  const prev = manPhase;
+  manPhase = name;
+  manPhaseT = 0;
+  man.root.visible = name !== null;
+  const x = Math.cos(MAN_A),
+    z = Math.sin(MAN_A);
+  if (prev === 'jump' && name === 'splash') {
+    // cannonball: a ring of ripples and two splashes
+    for (let i = 0; i < 5; i++) {
+      const a = (i / 5) * Math.PI * 2;
+      manRipple(x * MAN_LAND + Math.cos(a) * 0.5, z * MAN_LAND + Math.sin(a) * 0.5);
+    }
+    manRipple(x * MAN_LAND, z * MAN_LAND, 1.6);
+    setTimeout(() => plop(1), 160);
+  }
+  if (prev === 'iceJump' && name === 'slip') manThud();
+  if (name === 'jump' || name === 'iceJump') manShout();
+}
+
+function hitsMan(e) {
+  if (!man.root.visible || manPhase !== 'idle') return false;
+  mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1);
+  ray.setFromCamera(mouse, camera);
+  return ray.intersectObject(man.root, true).length > 0;
+}
+
+function updateMan(dt, t, hour) {
+  const present = hour >= 6 && hour < 18;
+  if (manPhase === null && present) manGo(t < 2 ? 'idle' : 'arrive');
+  else if (manPhase === 'idle' && !present) manGo('faceAway'); // 6 pm: time to go home
+  if (manPhase === null) return;
+
+  let phase = MAN_PHASES[manPhase];
+  manPhaseT += dt;
+  if (manPhaseT >= phase.dur) {
+    let next = MAN_NEXT[manPhase];
+    if (typeof next === 'function') next = next();
+    manGo(next ?? null);
+    if (manPhase === null) return;
+    phase = MAN_PHASES[manPhase];
+  }
+  const k = Math.min(1, manPhaseT / phase.dur);
+  const e = k * k * (3 - 2 * k);
+  if (phase.r) manR = phase.r[0] + (phase.r[1] - phase.r[0]) * (phase.arc ? k : e);
+  if (phase.y)
+    manY =
+      phase.y[0] +
+      (phase.y[1] - phase.y[0]) * (phase.arc ? k : e) +
+      (phase.arc || 0) * 4 * k * (1 - k);
+  const x = Math.cos(MAN_A) * manR,
+    z = Math.sin(MAN_A) * manR;
+  man.root.position.set(x, manY, z);
+  const face = Array.isArray(phase.face)
+    ? phase.face[0] + (phase.face[1] - phase.face[0]) * e
+    : phase.face;
+  man.root.rotation.y = manFaceIn + face * Math.PI;
+
+  // pose
+  const walk = phase.walk ? Math.sin(t * 9 * phase.walk) * 0.55 : 0;
+  let legX = walk,
+    armX = -walk * 0.8,
+    armZ = 0,
+    bodyX = 0,
+    bodyY = 0,
+    headY = 0;
+  switch (manPhase) {
+    case 'idle':
+      armX = Math.sin(t * 1.3) * 0.04;
+      headY = Math.sin(t * 0.45) * 0.45; // looks around
+      bodyY = Math.sin(t * 2) * 0.008; // breathing
+      break;
+    case 'crouch':
+      bodyY = -0.12 * e;
+      armX = 0.9 * e; // arms swing back
+      legX = 0;
+      break;
+    case 'jump':
+    case 'iceJump':
+      armX = -2.8; // arms up
+      armZ = 0.25;
+      legX = -1.3 * Math.sin(Math.PI * Math.min(1, k * 1.3)); // knees tucked
+      break;
+    case 'splash':
+      armX = -2.8 * (1 - e);
+      break;
+    case 'rise':
+      headY = Math.sin(t * 22) * 0.35 * (1 - k); // shakes the water off
+      break;
+    case 'wade':
+      armX = -walk * 0.5;
+      armZ = 0.5; // arms out for balance
+      if (t - manRippleT > 0.3) {
+        manRippleT = t;
+        manRipple(x, z);
+      }
+      break;
+    case 'slip':
+      bodyX = -1.45 * Math.min(1, k * 3); // flat on his back
+      bodyY = 0.12 * Math.min(1, k * 3);
+      armZ = 1.2;
+      legX = -0.4;
+      break;
+    case 'getUp':
+      bodyX = -1.45 * (1 - e);
+      bodyY = 0.12 * (1 - e);
+      armZ = 1.2 * (1 - e);
+      break;
+    case 'iceWalk':
+      armZ = 0.7; // careful steps on the ice
+      bodyX = Math.sin(t * 5) * 0.06;
+      break;
+  }
+  man.body.rotation.x = bodyX;
+  man.body.position.y = bodyY;
+  man.head.rotation.y = headY;
+  // limbs swing in opposition only while walking; otherwise both sides match
+  const mirror = phase.walk ? -1 : 1;
+  // the mundu sways while walking and flares out in the air
+  man.wrap.rotation.z = walk * 0.06;
+  const flare =
+    manPhase === 'jump' || manPhase === 'iceJump' ? 1 + 0.35 * Math.sin(Math.PI * k) : 1;
+  man.wrap.scale.set(flare, 1 / flare, flare);
+  man.legs[0].rotation.x = legX;
+  man.legs[1].rotation.x = legX * mirror;
+  man.arms[0].rotation.set(armX, 0, -armZ);
+  man.arms[1].rotation.set(armX * mirror, 0, armZ);
+}
+
+// Weather card and time panel: open and close from their top row; on phones they start closed.
+for (const [boxId, toggleId] of [
+  ['wxcard', 'wxtoggle'],
+  ['panel', 'paneltoggle'],
+]) {
+  const box = document.getElementById(boxId),
+    toggle = document.getElementById(toggleId);
+  const setOpen = (open) => {
+    box.classList.toggle('is-collapsed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  setOpen(!matchMedia('(max-width: 600px)').matches);
+  toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+}
 const clock = new THREE.Clock();
 const cv = renderer.domElement;
 cv.addEventListener('pointerdown', (e) => {
@@ -1203,6 +1545,12 @@ cv.addEventListener('pointerdown', (e) => {
     zoomOn = true;
     mode = null;
     document.getElementById('hint').style.opacity = 0;
+    return;
+  }
+  if (hitsMan(e)) {
+    manGo('crouch');
+    cv.style.cursor = '';
+    mode = null;
     return;
   }
   const p = hit(e);
@@ -1216,7 +1564,10 @@ cv.addEventListener('pointerdown', (e) => {
   document.getElementById('hint').style.opacity = 0;
 });
 cv.addEventListener('pointermove', (e) => {
-  if (!mode) return;
+  if (!mode) {
+    if (e.pointerType === 'mouse') cv.style.cursor = hitsMan(e) ? 'pointer' : '';
+    return;
+  }
   if (mode === 'orbit') {
     th -= (e.clientX - lx) * 0.006;
     ph = Math.min(1.45, Math.max(0.35, ph - (e.clientY - ly) * 0.006));
@@ -2024,6 +2375,7 @@ function updateWorld(t) {
   boltMesh.material.opacity = Math.min(1, flash * 1.4);
   updateButtons();
   const h = getHour(dt);
+  updateMan(dt, t, h);
   if (!manual || playing) tmEl.value = h;
   const s = Math.sin((Math.PI * (h - 6)) / 12);
   dayF = sstep(-0.12, 0.25, s);

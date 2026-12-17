@@ -233,3 +233,110 @@ canvas {
   cursor: pointer;
   padding: 0;
 }
+
+/* Collapsible tiles: the weather card and the time panel open and close from their top row.
+   On phones they start closed as small tiles so the pond stays in view. */
+#wxcard .tile-toggle,
+#panel .tile-toggle {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#panel .tile-toggle {
+  justify-content: center;
+  align-items: center;
+}
+#wxcard .tile-toggle:focus-visible,
+#panel .tile-toggle:focus-visible {
+  outline: 2px solid #bff0ff;
+  outline-offset: 3px;
+}
+.chev {
+  margin-left: auto;
+  align-self: center;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #8fd8ff;
+  border-bottom: 2px solid #8fd8ff;
+  transform: rotate(-135deg) translate(-2px, -2px); /* points up: open */
+  transition: transform 0.2s ease;
+}
+#panel .chev {
+  margin-left: 4px;
+}
+[aria-expanded='false'] > .chev {
+  transform: rotate(45deg) translate(-2px, -2px); /* points down: closed */
+}
+#wxcard.is-collapsed #wxbody,
+#panel.is-collapsed #panelbody {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  #wxcard {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+    left: 8px;
+    width: min(270px, calc(100vw - 68px));
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  #wxcard.is-collapsed {
+    width: auto;
+  }
+  #wxtemp {
+    font-size: 20px;
+  }
+  #wxdesc {
+    font-size: 12px;
+  }
+  #panel {
+    bottom: calc(62px + env(safe-area-inset-bottom, 0px));
+    width: min(94vw, 380px);
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  #panel.is-collapsed {
+    width: auto;
+    padding: 6px 14px;
+    border-radius: 18px;
+  }
+  #panel button {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+  #zm,
+  #fs {
+    right: 8px;
+  }
+  #zm button,
+  #fs {
+    width: 34px;
+    height: 34px;
+  }
+  #zm button {
+    font-size: 18px;
+  }
+  #fs {
+    top: calc(92px + env(safe-area-inset-top, 0px));
+  }
+  #zm {
+    top: calc(8px + env(safe-area-inset-top, 0px));
+  }
+  #hint {
+    font-size: 12px;
+    padding: 0 12px;
+  }
+  #hint .hint-title {
+    font-size: 14px;
+  }
+}
