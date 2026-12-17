@@ -12,7 +12,8 @@ RAIN    Comes by itself or with the Rain button: falling rain over the whole vie
 
 LIVE WEATHER  The pond finds your city from your IP address (ipwho.is, or geojs.io as
         a fallback) and loads the current weather from Open-Meteo every 15 minutes:
-        fog, snow (falling and settling), rain, thunderstorms, wind (reeds, water,
+        the city's local time, fog, snow (falling and settling, light to heavy), rain
+        (drizzle to downpour), thunderstorms, wind (reeds, water,
         slanted rain) and temperature (cold, warm, or a frozen pond below 0 °C).
         The weather card (top left) shows city, temperature, conditions, wind and
         water. Type a city ("Kochi, India", "London, UK") to see its weather; empty,

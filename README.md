@@ -36,9 +36,10 @@ Touch the water and you'll hear a real splash. Drag the time slider to travel th
 
 The pond also follows **your city's live weather**. It finds your city from your IP address (no permission pop-up), then asks Open-Meteo for the current conditions:
 
+- 🕒 **Time** follows that city's local clock, so Tokyo at night glows while New York has sunshine
 - 🌫 **Fog** rolls in when it's foggy outside
-- ❄️ **Snow** falls, drifts with the wind and slowly covers the ground
-- 🌧 **Rain** follows the real rain, with lightning only in real thunderstorms
+- ❄️ **Snow** falls (light or heavy, like the real thing), drifts with the wind and slowly covers the ground
+- 🌧 **Rain** follows the real rain, from a light drizzle to a downpour, with lightning only in real thunderstorms
 - 💨 **Wind** bends the reeds, ruffles the water and slants the rain
 - 🌡 **Temperature** changes the water: colder and bluer when it's cold, warmer and greener when it's hot, and **frozen solid** below 0 °C
 

@@ -99,6 +99,10 @@
         color: #a9d6ee;
         font-size: 12px;
       }
+      #wxtime {
+        color: #a9d6ee;
+        font-size: 12px;
+      }
       #cityf {
         display: flex;
         gap: 6px;
@@ -240,6 +244,7 @@
         <span id="wxdesc"></span>
       </div>
       <div id="wxmeta" aria-live="polite"></div>
+      <div id="wxtime"></div>
       <form id="cityf" novalidate>
         <label for="city" class="sr">City</label>
         <input id="city" type="text" maxlength="60" placeholder="Enter a city, e.g. Kochi, India" autocomplete="off" spellcheck="false" />
@@ -1754,7 +1759,8 @@
         lastAud = 0,
         lastPhase = '',
         lastRT = -1,
-        rainAcc = 0;
+        rainAcc = 0,
+        lastCardT = -9;
       const tmEl = document.getElementById('tm'),
         clockEl = document.getElementById('clock'),
         playBtn = document.getElementById('play'),
@@ -1802,7 +1808,8 @@
         coldF = 0,
         hotF = 0;
       const $ = (id) => document.getElementById(id);
-      const wxBtn = $('wxb');
+      const wxBtn = $('wxb'),
+        wxTimeEl = $('wxtime');
       const WMO = {
         0: ['☀️', 'Clear'],
         1: ['🌤', 'Mostly clear'],
@@ -1837,6 +1844,17 @@
       const isSnow = (c) => (c >= 71 && c <= 77) || c === 85 || c === 86;
       const isRain = (c) => (c >= 51 && c <= 67) || (c >= 80 && c <= 82) || c >= 95;
       const isStorm = (c) => c >= 95;
+      // how heavy the rain or snow is for each weather code (0 to 1)
+      const RAIN_I = { 51: 0.3, 53: 0.45, 55: 0.65, 56: 0.45, 57: 0.65, 61: 0.5, 63: 0.75, 65: 1, 66: 0.55, 67: 0.9, 80: 0.55, 81: 0.8, 82: 1, 95: 1, 96: 1, 99: 1 };
+      const SNOW_I = { 71: 0.45, 73: 0.75, 75: 1, 77: 0.35, 85: 0.65, 86: 1 };
+      // the chosen city's local time, as hours (0–24); null when unknown
+      function cityHour() {
+        if (!liveWx() || !Number.isFinite(wx.offset)) return null;
+        const sec = Date.now() / 1000 + wx.offset;
+        return (((sec % 86400) + 86400) % 86400) / 3600;
+      }
+      const fmtHour = (h) =>
+        `${String(Math.floor(h)).padStart(2, '0')}:${String(Math.floor((h % 1) * 60)).padStart(2, '0')}`;
       const liveWx = () => wx.on && wx.ok;
 
       // Approximate city from the visitor's IP address (no permission prompt); geojs.io is the fallback.
@@ -1881,9 +1899,11 @@
             '&current=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,visibility&timezone=auto',
         );
         if (!r.ok) throw new Error('weather');
-        const c = (await r.json()).current;
+        const j = await r.json(),
+          c = j.current;
         if (!c || !Number.isFinite(c.temperature_2m)) throw new Error('weather');
         return {
+          offset: Number.isFinite(j.utc_offset_seconds) ? j.utc_offset_seconds : null, // city's time zone
           temp: c.temperature_2m,
           wind: c.wind_speed_10m ?? 0,
           dir: c.wind_direction_10m ?? 0,
@@ -1985,6 +2005,13 @@
           (wx.error === 'network' ? ' · couldn’t refresh' : '');
       }
 
+      // picking a city jumps the pond to that city's current time
+      function followLiveClock() {
+        manual = false;
+        playing = false;
+        playBtn.textContent = '⏩ Time-lapse';
+      }
+
       // ---- city search with input checks and friendly errors ----
       const cityForm = $('cityf'),
         cityInput = $('city'),
@@ -2064,6 +2091,7 @@
           }
           Object.assign(wx, data, { ok: true, error: '', place, manual: true, updated: Date.now() });
           saveCity(place);
+          followLiveClock();
           cityInput.value = '';
           cityInput.blur();
           showWeather();
@@ -2081,6 +2109,7 @@
         saveCity(null);
         wx.manual = false;
         wx.place = wx.home ?? null;
+        followLiveClock();
         refreshWeather();
       };
       wxBtn.onclick = () => {
@@ -2165,6 +2194,8 @@
           return hourManual;
         }
         if (manual) return hourManual;
+        const ch = cityHour(); // live weather on: follow the chosen city's clock
+        if (ch !== null) return ch;
         const d = new Date();
         return d.getHours() + d.getMinutes() / 60 + d.getSeconds() / 3600;
       }
@@ -2174,7 +2205,12 @@
         const live = liveWx();
         if (live) {
           // live weather decides rain, snow, fog, wind and the water's temperature look
-          rainT = (userRain ?? (isRain(wx.code) && !isSnow(wx.code))) ? 1 : 0;
+          rainT =
+            userRain !== null
+              ? +userRain
+              : isRain(wx.code) && !isSnow(wx.code)
+                ? (RAIN_I[wx.code] ?? 0.7)
+                : 0;
           rainEnd = 0;
         } else if (rainEnd === 0 && rainT === 0 && t > nextRain) {
           rainT = 1;
@@ -2187,7 +2223,7 @@
         const temp = live ? wx.temp : 18,
           ease = Math.min(1, dt * 0.5);
         fogF += ((live ? (isFog(wx.code) ? 1 : wx.vis < 1000 ? 0.9 : wx.vis < 4000 ? 0.4 : 0) : 0) - fogF) * ease;
-        snowF += ((live && isSnow(wx.code) ? 1 : 0) - snowF) * ease;
+        snowF += ((live && isSnow(wx.code) ? (SNOW_I[wx.code] ?? 0.7) : 0) - snowF) * ease;
         windK += ((live ? Math.min(1, wx.wind / 45) : 0.15) - windK) * ease;
         iceF += ((temp <= 0 ? 1 : 0) - iceF) * Math.min(1, dt * 0.25);
         coldF += ((temp <= 0 ? 0 : sstep(12, 3, temp)) - coldF) * ease;
@@ -2465,7 +2501,13 @@
           (rainF > 0.3 ? ' · 🌧 Rain' : '') +
           (snowF > 0.3 ? ' · ❄️ Snow' : '') +
           (fogF > 0.3 ? ' · 🌫 Fog' : '') +
-          (manual ? '' : ' · live');
+          (manual ? '' : cityHour() !== null ? ` · ${wx.place?.city ?? 'local'} time` : ' · live');
+        // keep the card's local-time line ticking
+        const ch = cityHour();
+        if (ch !== null && t - lastCardT > 1) {
+          lastCardT = t;
+          wxTimeEl.textContent = `🕒 ${fmtHour(ch)} local time in ${wx.place?.city ?? 'this city'}`;
+        } else if (ch === null && wxTimeEl.textContent) wxTimeEl.textContent = '';
       }
       (function loop() {
         requestAnimationFrame(loop);
