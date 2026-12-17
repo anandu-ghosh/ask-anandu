@@ -22,7 +22,7 @@ Text is fine, but a page that *talks back* feels alive. Every answer comes in te
 
 ### Chapter 3: The Malayalam easter egg
 
-Ask two confusing questions in a row and the page loses its patience, in Malayalam. 😄 That's the one reply with a real recording (`audio/repeated-question-ml.mp3`). Try it. You've been warned.
+Ask two confusing questions in a row and the page loses its patience, in Malayalam. 😄 That reply has its own Malayalam recording (`audio/replay.mp3`). Try it. You've been warned.
 
 ### Chapter 4: A pond at the end of the page
 
