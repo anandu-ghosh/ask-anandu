@@ -340,3 +340,60 @@ canvas {
     font-size: 14px;
   }
 }
+
+/* "Kick me!" bubble above the man: placed by pond.js each frame */
+#kickme {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  padding: 5px 11px;
+  border: 1px solid #f3d36b;
+  border-radius: 14px;
+  background: rgba(255, 250, 225, 0.94);
+  color: #3a2a06;
+  font:
+    600 13px/1.2 system-ui,
+    sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  translate: -50% calc(-100% - 10px);
+  animation: kickme-bob 1.6s ease-in-out infinite;
+}
+#kickme::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -6px;
+  width: 10px;
+  height: 10px;
+  background: inherit;
+  border-right: 1px solid #f3d36b;
+  border-bottom: 1px solid #f3d36b;
+  translate: -50% 0;
+  rotate: 45deg;
+}
+#kickme:hover {
+  background: #fff6cc;
+}
+#kickme:focus-visible {
+  outline: 2px solid #bff0ff;
+  outline-offset: 3px;
+}
+@keyframes kickme-bob {
+  50% {
+    margin-top: -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #kickme {
+    animation: none;
+  }
+}
+@media (max-width: 600px) {
+  #kickme {
+    padding: 4px 9px;
+    font-size: 12px;
+  }
+}

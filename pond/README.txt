@@ -32,9 +32,13 @@ CONTROLS
   Drag outside the pond to look around
   Touch the water: ripples, splash sound, fish swim away
   Click or tap once to turn the sound on
-  The man on the far bank (6 am to 6 pm): click him and he cannonballs into
-    the pond, wades back and climbs out. On a frozen pond he slips on the ice.
-    He walks home at 6 pm and comes back in the morning.
+  The man on the far bank (6 am to 6 pm) fishes with a bamboo rod: he casts,
+    the float bobs and nibbles, he strikes and reels in a fish for his basket
+    (or misses and casts again). Click him and he cannonballs into the pond,
+    wades back and climbs out, his clothes wet until they dry. On a frozen pond
+    he slips on the ice. In rain he holds a black umbrella; in snow or freezing
+    cold he puts the rod down, wears a towel, hugs himself, shivers and his
+    breath shows. He walks home with his catch at 6 pm and returns in the morning.
 
 FILES
   index.html                  the page markup

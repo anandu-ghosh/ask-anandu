@@ -1197,9 +1197,11 @@ function touch(p, v) {
     }
   }
 }
-// The pond keeper: a man in a blue T-shirt stands by the pond from 6 am until 6 pm.
+// The pond keeper: a man in a blue T-shirt and mundu fishes by the pond from 6 am until 6 pm.
 // Click him and he cannonballs into the pond, wades back and climbs out.
 // When the pond is frozen he slips on the ice instead.
+// He casts, waits, strikes and drops his catch in a basket; opens an umbrella in the rain;
+// in snow or freezing cold he puts the rod down, wraps a towel round his shoulders and shivers.
 const MAN_A = 0.6 + Math.PI + 0.45; // far rim, facing the starting camera view
 const MAN_RIM = R + 0.75; // where he stands
 const MAN_LAND = R - 2.4; // where he lands in the pond
@@ -1273,9 +1275,12 @@ function buildMan() {
     head,
   );
   hair.scale.set(1, 1, 1.04);
+  const eyes = [];
   for (const side of [-1, 1]) {
-    part(new THREE.SphereGeometry(0.036, 9, 8), white, side * 0.056, 0.035, 0.128, head);
-    part(new THREE.SphereGeometry(0.017, 7, 6), dark, side * 0.056, 0.035, 0.162, head);
+    eyes.push(
+      part(new THREE.SphereGeometry(0.036, 9, 8), white, side * 0.056, 0.035, 0.128, head),
+      part(new THREE.SphereGeometry(0.017, 7, 6), dark, side * 0.056, 0.035, 0.162, head),
+    );
     const brow = part(
       new THREE.BoxGeometry(0.075, 0.016, 0.02),
       dark,
@@ -1305,10 +1310,86 @@ function buildMan() {
     tip.rotation.z = side * 0.6;
   }
   part(new THREE.BoxGeometry(0.06, 0.022, 0.02), white, 0, -0.092, 0.142, head);
-  part(new THREE.BoxGeometry(0.07, 0.018, 0.02), mat(0x4a1c14), 0, -0.11, 0.138, head);
+  const lip = part(new THREE.BoxGeometry(0.07, 0.018, 0.02), mat(0x4a1c14), 0, -0.11, 0.138, head);
+
+  // bamboo fishing rod, held in both hands; the line starts at its tip
+  const rod = new THREE.Group();
+  rod.position.set(0, 0.76, 0.37);
+  body.add(rod);
+  part(
+    new THREE.CylinderGeometry(0.011, 0.026, 2.2, 6).translate(0, 0.85, 0),
+    mat(0xb8a06a),
+    0,
+    0,
+    0,
+    rod,
+  );
+  part(
+    new THREE.CylinderGeometry(0.04, 0.04, 0.03, 10).rotateZ(Math.PI / 2),
+    dark,
+    0.035,
+    0.05,
+    0,
+    rod,
+  ); // reel
+  const rodTip = new THREE.Object3D();
+  rodTip.position.y = 1.95;
+  rod.add(rodTip);
+
+  // thorthu: a cotton towel round his shoulders when it is cold
+  const towel = new THREE.Group();
+  const towelMat = mat(0xeadfc4);
+  part(
+    new THREE.TorusGeometry(0.19, 0.05, 6, 16).rotateX(Math.PI / 2),
+    towelMat,
+    0,
+    1.13,
+    0,
+    towel,
+  );
+  for (const side of [-1, 1])
+    part(new THREE.BoxGeometry(0.07, 0.32, 0.03), towelMat, side * 0.1, 0.97, 0.2, towel);
+  body.add(towel);
+
+  // black umbrella held in the left hand when it rains
+  const umbrella = new THREE.Group();
+  const hand = new THREE.Vector3(-0.25, 1.25, 0.49),
+    top = new THREE.Vector3(-0.05, 2.05, 0.08),
+    dir = top.clone().sub(hand),
+    len = dir.length();
+  umbrella.position.copy(hand);
+  umbrella.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), dir.normalize());
+  part(
+    new THREE.CylinderGeometry(0.012, 0.012, len + 0.15, 5).translate(0, len / 2 - 0.02, 0),
+    dark,
+    0,
+    0,
+    0,
+    umbrella,
+  );
+  const canopyMat = mat(0x141414);
+  canopyMat.side = THREE.DoubleSide;
+  part(new THREE.ConeGeometry(0.7, 0.28, 10, 1, true), canopyMat, 0, len + 0.02, 0, umbrella);
+  part(new THREE.TorusGeometry(0.04, 0.01, 4, 8, Math.PI), dark, 0.04, -0.1, 0, umbrella); // handle hook
+  body.add(umbrella);
 
   root.traverse((o) => (o.userData.man = true));
-  return { root, body, legs, arms, head, wrap };
+  return {
+    root,
+    body,
+    legs,
+    arms,
+    head,
+    wrap,
+    eyes,
+    lip,
+    rod,
+    rodTip,
+    towel,
+    umbrella,
+    shirt,
+    mundu,
+  };
 }
 
 const man = buildMan();
@@ -1400,6 +1481,8 @@ function manGo(name) {
   man.root.visible = name !== null;
   const x = Math.cos(MAN_A),
     z = Math.sin(MAN_A);
+  if (name !== 'idle') kickMe.hidden = true; // only while he can be clicked
+  if (name === 'splash') manLife.wet = 1;
   if (prev === 'jump' && name === 'splash') {
     // cannonball: a ring of ripples and two splashes
     for (let i = 0; i < 5; i++) {
@@ -1424,7 +1507,10 @@ function updateMan(dt, t, hour) {
   const present = hour >= 6 && hour < 18;
   if (manPhase === null && present) manGo(t < 2 ? 'idle' : 'arrive');
   else if (manPhase === 'idle' && !present) manGo('faceAway'); // 6 pm: time to go home
-  if (manPhase === null) return;
+  if (manPhase === null) {
+    kickMe.hidden = true;
+    return;
+  }
 
   let phase = MAN_PHASES[manPhase];
   manPhaseT += dt;
@@ -1520,6 +1606,403 @@ function updateMan(dt, t, hour) {
   man.legs[1].rotation.x = legX * mirror;
   man.arms[0].rotation.set(armX, 0, -armZ);
   man.arms[1].rotation.set(armX * mirror, 0, armZ);
+  updateManLife(dt, t);
+  updateKickMe();
+}
+
+// ---- the man's day: fishing, rain, cold, blinking, wet clothes ----
+const polar = (a, r, y) => new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r);
+const propMat = (color, extra = {}) =>
+  new THREE.MeshStandardMaterial({ color, roughness: 0.85, flatShading: true, ...extra });
+
+// a small silver fish, mouth at the top so it hangs from the hook
+function buildFish(scale) {
+  const g = new THREE.Group();
+  const silver = propMat(0xaebcc2, { metalness: 0.35, roughness: 0.45 });
+  const bodyMesh = new THREE.Mesh(new THREE.SphereGeometry(0.06, 9, 7), silver);
+  bodyMesh.scale.set(0.55, 2.2, 1);
+  bodyMesh.position.y = -0.13;
+  g.add(bodyMesh);
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(0.055, 0.09, 4), silver);
+  tail.position.y = -0.29;
+  tail.scale.z = 0.3;
+  g.add(tail);
+  for (const side of [-1, 1]) {
+    const eye = new THREE.Mesh(new THREE.SphereGeometry(0.008, 5, 4), propMat(0x111111));
+    eye.position.set(side * 0.03, -0.05, 0.02);
+    g.add(eye);
+  }
+  g.scale.setScalar(scale);
+  return g;
+}
+
+// woven basket beside him; his catch shows on top
+const basket = new THREE.Group();
+const weave = propMat(0x8a6a3a, { side: THREE.DoubleSide });
+basket.add(new THREE.Mesh(new THREE.CylinderGeometry(0.26, 0.2, 0.28, 12, 1, true), weave));
+const basketFloor = new THREE.Mesh(new THREE.CircleGeometry(0.2, 12).rotateX(-Math.PI / 2), weave);
+basketFloor.position.y = -0.13;
+basket.add(basketFloor);
+const basketRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.26, 0.02, 4, 14).rotateX(Math.PI / 2),
+  propMat(0x6e522c),
+);
+basketRim.position.y = 0.14;
+basket.add(basketRim);
+const basketFish = [0, 1, 2].map((i) => {
+  const f = buildFish(0.85);
+  f.rotation.set(Math.PI / 2, 0, i * 1.9);
+  f.position.set((i - 1) * 0.08, 0.1, (i - 1) * 0.03);
+  f.visible = false;
+  basket.add(f);
+  return f;
+});
+basket.position.copy(polar(MAN_A + 0.14, MAN_RIM + 0.15, 0.04));
+basket.visible = false;
+scene.add(basket);
+
+// the rod rests on the ground while he is busy (jumping, shivering)
+const groundRod = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.011 * 1.35, 0.026 * 1.35, 2.2 * 1.35, 6).rotateX(Math.PI / 2),
+  propMat(0xb8a06a),
+);
+groundRod.position.copy(polar(MAN_A - 0.12, MAN_RIM - 0.1, -0.04));
+groundRod.lookAt(polar(MAN_A - 0.35, MAN_RIM - 1.6, -0.04));
+groundRod.visible = false;
+scene.add(groundRod);
+
+// fishing line (with a little sag) and a red-and-white float
+const LINE_PTS = 12;
+const lineGeo = new THREE.BufferGeometry();
+lineGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LINE_PTS * 3), 3));
+const fishLine = new THREE.Line(
+  lineGeo,
+  new THREE.LineBasicMaterial({ color: 0xe8ecef, transparent: true, opacity: 0.75 }),
+);
+fishLine.frustumCulled = false;
+fishLine.visible = false;
+scene.add(fishLine);
+const bobber = new THREE.Group();
+bobber.add(
+  new THREE.Mesh(
+    new THREE.SphereGeometry(0.06, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2),
+    propMat(0xe8402a),
+  ),
+  new THREE.Mesh(
+    new THREE.SphereGeometry(0.06, 10, 6, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+    propMat(0xf4f1e8),
+  ),
+);
+const bobberStick = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.006, 0.006, 0.1, 4),
+  propMat(0xe8402a),
+);
+bobberStick.position.y = 0.08;
+bobber.add(bobberStick);
+bobber.visible = false;
+scene.add(bobber);
+const hookedFish = buildFish(1);
+hookedFish.visible = false;
+scene.add(hookedFish);
+
+// breath puffs in the cold
+const puffTex = (() => {
+  const c = document.createElement('canvas');
+  c.width = c.height = 64;
+  const g = c.getContext('2d'),
+    grad = g.createRadialGradient(32, 32, 2, 32, 32, 30);
+  grad.addColorStop(0, 'rgba(255,255,255,0.9)');
+  grad.addColorStop(1, 'rgba(255,255,255,0)');
+  g.fillStyle = grad;
+  g.fillRect(0, 0, 64, 64);
+  return new THREE.CanvasTexture(c);
+})();
+const puffs = [0, 1, 2, 3].map(() => {
+  const sprite = new THREE.Sprite(
+    new THREE.SpriteMaterial({ map: puffTex, transparent: true, depthWrite: false, opacity: 0 }),
+  );
+  sprite.visible = false;
+  sprite.userData.age = 99;
+  scene.add(sprite);
+  return sprite;
+});
+
+const FLOAT_R = MAN_RIM - 3.5; // where the float sits on the water
+const fishing = { state: 'off', t: 0, wait: 0, hooked: false, caught: 0, pitch: 0.6, clickT: 0 };
+const manLife = { cold: 0, wet: 0, blinkAt: 2, puffAt: 0 };
+const SHIRT = new THREE.Color(0x5f8fd0),
+  SHIRT_WET = new THREE.Color(0x2c4f80),
+  MUNDU = new THREE.Color(0xf6f3ea),
+  MUNDU_WET = new THREE.Color(0xb9b4a8);
+const vTip = new THREE.Vector3(),
+  vEnd = new THREE.Vector3(),
+  vHang = new THREE.Vector3(),
+  vRest = new THREE.Vector3(),
+  vMouth = new THREE.Vector3();
+
+function reelClick() {
+  if (!ac) return;
+  const t = ac.currentTime,
+    o = ac.createOscillator(),
+    g = ac.createGain();
+  o.type = 'square';
+  o.frequency.value = 2600;
+  g.gain.setValueAtTime(0.025, t);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + 0.02);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + 0.03);
+}
+
+function fishGo(state) {
+  fishing.state = state;
+  fishing.t = 0;
+  if (state === 'wait') fishing.wait = 5 + Math.random() * 8;
+  if (state === 'bite') {
+    manRipple(vRest.x, vRest.z, 0.2);
+    fishing.hooked = Math.random() < 0.65;
+  }
+}
+
+// moves the float and line; returns the rod pitch for this frame
+function updateFishing(dt, t) {
+  const f = fishing;
+  f.t += dt;
+  vRest.copy(polar(MAN_A, FLOAT_R, 0.05 + Math.sin(t * 1.6) * 0.008));
+  const lerp = (a, b, k) => a + (b - a) * Math.min(1, Math.max(0, k));
+  const smooth = (k) => (k <= 0 ? 0 : k >= 1 ? 1 : k * k * (3 - 2 * k));
+  let pitch = 0.6,
+    sag = 0.12,
+    showFish = false;
+  if (f.state === 'off') fishGo('cast');
+  switch (f.state) {
+    case 'cast': {
+      // draw back, flick forward, the float flies out and lands
+      const k = f.t / 1.2;
+      pitch =
+        k < 0.25
+          ? lerp(0.6, 1.35, k / 0.25)
+          : k < 0.5
+            ? lerp(1.35, 0.45, (k - 0.25) / 0.25)
+            : lerp(0.45, 0.6, (k - 0.5) / 0.5);
+      sag = 0.02;
+      if (k >= 1) {
+        manRipple(vRest.x, vRest.z, 0.15);
+        fishGo('wait');
+      }
+      break;
+    }
+    case 'wait':
+      pitch = 0.6 + Math.sin(t * 0.8) * 0.02;
+      if (f.t > f.wait - 2 && Math.sin(t * 31) > 0.7) vRest.y -= 0.025; // nibbles
+      if (f.t > f.wait - 2 && t - f.clickT > 0.6) {
+        f.clickT = t;
+        manRipple(vRest.x, vRest.z);
+      }
+      if (f.t > f.wait) fishGo('bite');
+      break;
+    case 'bite':
+      vRest.y -= 0.12; // the float is pulled under
+      pitch = lerp(0.6, 1.25, f.t / 0.25); // he strikes
+      sag = 0;
+      if (f.t > 0.45) fishGo(f.hooked ? 'reel' : 'miss');
+      break;
+    case 'reel':
+    case 'miss':
+      pitch = 1.25;
+      sag = 0;
+      showFish = f.hooked;
+      if (f.hooked && t - f.clickT > 0.06) {
+        f.clickT = t;
+        reelClick();
+      }
+      if (f.t > (f.hooked ? 1.5 : 1)) fishGo(f.hooked ? 'show' : 'cast');
+      break;
+    case 'show':
+      pitch = 1.25;
+      sag = 0;
+      showFish = true;
+      if (f.t > 1.6) fishGo('stow');
+      break;
+    case 'stow':
+      pitch = lerp(1.25, 0.95, f.t / 0.9);
+      sag = 0;
+      showFish = true;
+      if (f.t > 0.9) {
+        f.hooked = false;
+        f.caught++;
+        basketFish.forEach((fish, i) => (fish.visible = i < f.caught));
+        fishGo('cast');
+      }
+      break;
+  }
+
+  // set the rod, then find its tip in the world
+  f.pitch = pitch;
+  man.rod.rotation.x = Math.PI / 2 - pitch;
+  man.root.updateMatrixWorld(true);
+  man.rodTip.getWorldPosition(vTip);
+  vHang.copy(vTip).y -= 0.8;
+
+  const k = f.t;
+  switch (f.state) {
+    case 'cast': {
+      const c = k / 1.2;
+      if (c < 0.35) vEnd.copy(vTip).y -= 0.15;
+      else {
+        const s = (c - 0.35) / 0.65;
+        vEnd.copy(vTip).lerp(vRest, s);
+        vEnd.y += Math.sin(Math.PI * s) * 0.8;
+      }
+      break;
+    }
+    case 'reel':
+    case 'miss':
+      vEnd.copy(vRest).lerp(vHang, smooth(k / (f.hooked ? 1.5 : 1)));
+      break;
+    case 'show':
+      vEnd.copy(vHang);
+      vEnd.x += Math.sin(t * 3) * 0.06;
+      break;
+    case 'stow':
+      vEnd.copy(vHang).lerp(basket.position.clone().setY(basket.position.y + 0.5), smooth(k / 0.9));
+      break;
+    default:
+      vEnd.copy(vRest);
+  }
+
+  bobber.position.copy(vEnd);
+  bobber.visible = true;
+  hookedFish.visible = showFish;
+  if (showFish) {
+    hookedFish.position.copy(vEnd).y -= 0.08;
+    hookedFish.rotation.set(0, t * 2, Math.sin(t * 18) * 0.45); // flapping
+  }
+  const pos = lineGeo.attributes.position.array;
+  for (let i = 0; i < LINE_PTS; i++) {
+    const s = i / (LINE_PTS - 1);
+    pos[i * 3] = vTip.x + (vEnd.x - vTip.x) * s;
+    pos[i * 3 + 1] = vTip.y + (vEnd.y - vTip.y) * s - sag * 4 * s * (1 - s);
+    pos[i * 3 + 2] = vTip.z + (vEnd.z - vTip.z) * s;
+  }
+  lineGeo.attributes.position.needsUpdate = true;
+  fishLine.visible = true;
+  return pitch;
+}
+
+function stopFishing() {
+  fishing.state = 'off';
+  fishing.hooked = false;
+  fishLine.visible = bobber.visible = hookedFish.visible = false;
+}
+
+// "Kick me!" bubble: follows the top of his head while he stands on the bank
+const kickMe = document.getElementById('kickme');
+const vHead = new THREE.Vector3();
+kickMe.addEventListener('click', () => {
+  if (manPhase === 'idle') manGo('crouch');
+});
+function updateKickMe() {
+  const show = manPhase === 'idle' && zoomOn && zoomP >= 1;
+  if (show) {
+    man.head.localToWorld(vHead.set(0, 0.42, 0));
+    vHead.project(camera);
+    const inView = vHead.z < 1 && Math.abs(vHead.x) < 1.05 && Math.abs(vHead.y) < 1.05;
+    if (inView) {
+      kickMe.style.left = `${((vHead.x + 1) / 2) * innerWidth}px`;
+      kickMe.style.top = `${((1 - vHead.y) / 2) * innerHeight}px`;
+    }
+    kickMe.hidden = !inView;
+  } else kickMe.hidden = true;
+}
+
+function updateManLife(dt, t) {
+  const L = manLife,
+    onBank = manPhase !== null && !['arrive', 'leave', 'faceAway'].includes(manPhase);
+  basket.visible = onBank;
+  if (manPhase === null) {
+    stopFishing();
+    groundRod.visible = false;
+    fishing.caught = 0; // he took his catch home
+    basketFish.forEach((f) => (f.visible = false));
+    return;
+  }
+
+  // weather the man feels
+  const coldNow = snowF > 0.25 || iceF > 0.3 || coldF > 0.85;
+  L.cold += ((coldNow ? 1 : 0) - L.cold) * Math.min(1, dt * 1.5);
+  const raining = rainF > 0.35;
+  L.wet = Math.max(0, L.wet - dt / 30); // clothes dry in about half a minute
+  man.shirt.color.copy(SHIRT).lerp(SHIRT_WET, L.wet);
+  man.mundu.color.copy(MUNDU).lerp(MUNDU_WET, L.wet);
+
+  const idle = manPhase === 'idle';
+  const fishingNow = idle && L.cold < 0.5 && iceF < 0.3;
+  if (fishingNow) {
+    man.rod.visible = true;
+    groundRod.visible = false;
+    const pitch = updateFishing(dt, t);
+    const lift = (pitch - 0.6) * 0.5;
+    man.arms[1].rotation.set(-0.85 - lift, 0, -0.35); // right hand on the rod
+    if (raining)
+      man.arms[0].rotation.set(-1.9, 0, 0); // left hand holds the umbrella
+    else man.arms[0].rotation.set(-0.85 - lift, 0, 0.35);
+    man.head.rotation.y = Math.sin(t * 0.3) * 0.12; // keeps an eye on the float
+    man.head.rotation.x = 0.08;
+  } else {
+    stopFishing();
+    man.rod.visible = false;
+    groundRod.visible = onBank;
+    man.head.rotation.x = 0;
+    if (raining && (idle || MAN_PHASES[manPhase].walk)) man.arms[0].rotation.set(-1.9, 0, 0);
+  }
+  man.umbrella.visible = raining && (idle || !!MAN_PHASES[manPhase].walk || manPhase === 'turnIn');
+
+  // cold: towel on, arms hugged tight, shivering, chattering teeth, breath in the air
+  man.towel.visible = L.cold > 0.3;
+  if (L.cold > 0.05) {
+    const c = L.cold;
+    man.body.rotation.z = Math.sin(t * 47) * 0.03 * c;
+    man.body.position.x = Math.sin(t * 53) * 0.006 * c;
+    man.lip.position.y = -0.11 + Math.sin(t * 38) * 0.007 * c;
+    if (idle && c > 0.5) {
+      man.arms[0].rotation.set(-1.25, 0, 1.0);
+      man.arms[1].rotation.set(-1.15, 0, -1.0);
+      man.head.rotation.x = 0.15;
+      man.head.rotation.y = Math.sin(t * 0.4) * 0.15;
+    }
+    if (c > 0.5 && t > L.puffAt) {
+      L.puffAt = t + 1.7;
+      const p = puffs.find((s) => s.userData.age > 1.6);
+      if (p) {
+        man.head.localToWorld(vMouth.set(0, -0.1, 0.2));
+        p.position.copy(vMouth);
+        p.userData.age = 0;
+        p.userData.dir = polar(MAN_A, -1, 0).normalize(); // towards the pond centre
+        p.visible = true;
+      }
+    }
+  } else {
+    man.body.rotation.z = 0;
+    man.body.position.x = 0;
+    man.lip.position.y = -0.11;
+  }
+  for (const p of puffs) {
+    if (!p.visible) continue;
+    const a = (p.userData.age += dt);
+    if (a > 1.6) {
+      p.visible = false;
+      continue;
+    }
+    p.position.addScaledVector(p.userData.dir, dt * 0.3).y += dt * 0.18;
+    p.scale.setScalar(0.1 + a * 0.3);
+    p.material.opacity = 0.5 * (1 - a / 1.6);
+  }
+
+  // blinking every few seconds
+  const blinking = t > L.blinkAt && t < L.blinkAt + 0.13;
+  if (t > L.blinkAt + 0.13) L.blinkAt = t + 2.5 + Math.random() * 3;
+  for (const eye of man.eyes) eye.scale.y = blinking ? 0.12 : 1;
 }
 
 // Weather card and time panel: open and close from their top row; on phones they start closed.
