@@ -3,9 +3,58 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://anandu-ghosh.github.io/ask-anandu/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <image:image>
       <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/banner-profile-anandu.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/pond/index.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/og/pond.jpg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/switchboard-configurator.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/switchboard.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/employee-engagement.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/employee-engagement.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/construction-management.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/construction.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/automotive-ecommerce.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/automotive.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/cloud-billing.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/cloud-billing.svg</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://anandu-ghosh.github.io/ask-anandu/projects/custom-cms.html</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image>
+      <image:loc>https://anandu-ghosh.github.io/ask-anandu/images/custom-cms.svg</image:loc>
     </image:image>
   </url>
 </urlset>

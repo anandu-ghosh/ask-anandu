@@ -1,0 +1,480 @@
+[
+  {
+    "slug": "switchboard-configurator",
+    "title": "Switchboard configuration platform",
+    "image": "switchboard.svg",
+    "imageAlt": "A switchboard configurator: a wall plate with switch and socket modules, colour choices and a bill of quantities",
+    "summary": "A web tool where customers design their own electrical switchboards, from brand and modules to colours, and get a ready bill of quantities.",
+    "highlights": [
+      {
+        "icon": "database",
+        "text": "Database and data flow"
+      },
+      {
+        "icon": "sync",
+        "text": "PIM-driven catalogue"
+      }
+    ],
+    "glance": {
+      "Type": "Product configurator",
+      "Used by": "Customers and sales teams",
+      "My focus": "Backend, database design, data flow and PIM integration"
+    },
+    "challenge": "Designing a switchboard by hand means juggling brands, compatible components, module sizes and finishes, then turning it all into an accurate list of parts. Behind the screen, all of that product data lives in a product information management (PIM) system. The goal was a guided tool that lets anyone build a valid board visually, backed by a database and data flow that keep every product, option and finish in step with the PIM.",
+    "features": [
+      {
+        "icon": "database",
+        "title": "Product data model",
+        "text": "A database design that models brands, components, modules, finishes and saved configurations."
+      },
+      {
+        "icon": "sync",
+        "title": "PIM-driven catalogue",
+        "text": "Scheduled jobs sync product data from the PIM system, so the configurator always shows the current range."
+      },
+      {
+        "icon": "components",
+        "title": "Brands and components",
+        "text": "Customers pick a brand and choose from compatible switches, sockets and modules."
+      },
+      {
+        "icon": "layout",
+        "title": "Module arrangement",
+        "text": "Modules are arranged on the plate so the layout matches the real board."
+      },
+      {
+        "icon": "list",
+        "title": "Bill of quantities",
+        "text": "Every design produces a bill of quantities, ready for pricing and purchasing."
+      },
+      {
+        "icon": "image",
+        "title": "Configuration previews",
+        "text": "An image generation service renders a preview of the finished board."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sync",
+        "text": "PIM data into the database",
+        "icon": "sync"
+      },
+      {
+        "title": "Choose",
+        "text": "Brand, plate and components",
+        "icon": "pointer"
+      },
+      {
+        "title": "Arrange",
+        "text": "Modules placed and coloured",
+        "icon": "layout"
+      },
+      {
+        "title": "Validate",
+        "text": "Backend APIs check the build",
+        "icon": "check"
+      },
+      {
+        "title": "Preview",
+        "text": "Image service renders the board",
+        "icon": "image"
+      },
+      {
+        "title": "Buy",
+        "text": "Bill of quantities to purchasing",
+        "icon": "cart"
+      }
+    ],
+    "role": [
+      "Led most of the backend work behind the configurator",
+      "Designed the database for brands, components, modules, finishes and configurations",
+      "Designed the data flow from the PIM system through the configurator to purchasing",
+      "Built the PIM integration and the scheduled jobs that keep the catalogue in sync",
+      "Built the REST APIs and integrated image generation, authentication and purchasing services",
+      "Took part in architecture decisions, code reviews and security testing"
+    ],
+    "stack": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Database design",
+      "PIM integration",
+      "REST APIs",
+      "JavaScript",
+      "Scheduled jobs"
+    ],
+    "ask": "Tell me about the switchboard configurator"
+  },
+  {
+    "slug": "employee-engagement",
+    "title": "Employee engagement platform",
+    "image": "employee-engagement.svg",
+    "imageAlt": "An employee recognition dashboard with a star award, team members, points and celebration notifications",
+    "summary": "An internal recognition app that tracks achievements, awards points, runs nominations and celebrates people's milestones.",
+    "highlights": [
+      {
+        "icon": "star",
+        "text": "Points and awards"
+      },
+      {
+        "icon": "bell",
+        "text": "Milestone alerts"
+      }
+    ],
+    "glance": {
+      "Type": "Internal web application",
+      "Used by": "Employees, managers and HR",
+      "My focus": "Recognition features and HR integration"
+    },
+    "challenge": "Recognition gets lost when it lives in emails and spreadsheets. The goal was one place where activities and achievements turn into points, nominations are easy to make, and nobody's birthday or work anniversary is forgotten.",
+    "features": [
+      {
+        "icon": "star",
+        "title": "Achievement points",
+        "text": "Employee activities and achievements are tracked and turned into recognition points."
+      },
+      {
+        "icon": "medal",
+        "title": "Award nominations",
+        "text": "Colleagues can nominate each other for awards."
+      },
+      {
+        "icon": "sync",
+        "title": "HR system sync",
+        "text": "Employee records are pulled from the HR system through its APIs."
+      },
+      {
+        "icon": "bell",
+        "title": "Celebration notifications",
+        "text": "Automatic notifications for birthdays, work anniversaries and new joiners."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sync",
+        "text": "Employee data from the HR system",
+        "icon": "sync"
+      },
+      {
+        "title": "Track",
+        "text": "Activities and achievements",
+        "icon": "chart"
+      },
+      {
+        "title": "Recognise",
+        "text": "Points and award nominations",
+        "icon": "medal"
+      },
+      {
+        "title": "Celebrate",
+        "text": "Birthdays, anniversaries, new joiners",
+        "icon": "gift"
+      }
+    ],
+    "role": [
+      "Built the recognition features: activity tracking, points and nominations",
+      "Integrated the HR system's APIs to keep employee data up to date",
+      "Built the notifications for birthdays, work anniversaries and new joiners"
+    ],
+    "stack": ["PHP", "Laravel", "Yii2", "CodeIgniter", "MySQL", "HRMS APIs", "Notifications"],
+    "ask": "Tell me about the employee engagement platform"
+  },
+  {
+    "slug": "construction-management",
+    "title": "Construction management system",
+    "image": "construction.svg",
+    "imageAlt": "A building under construction with a crane, a hard hat and a project budget dashboard",
+    "summary": "A builder management platform with separate workspaces for administrators and engineers, covering funds, resources and project profitability.",
+    "highlights": [
+      {
+        "icon": "users",
+        "text": "Admin and engineer roles"
+      },
+      {
+        "icon": "chart",
+        "text": "Profit and loss"
+      }
+    ],
+    "glance": {
+      "Type": "Business management platform",
+      "Used by": "Administrators and site engineers",
+      "My focus": "Role-based modules and financial tracking"
+    },
+    "challenge": "A building company has to know where its money, materials, people and machines are on every site. The goal was a single system where administrators allocate funds, engineers record what happens on site, and everyone can see whether each project is making a profit or a loss.",
+    "features": [
+      {
+        "icon": "users",
+        "title": "Two workspaces",
+        "text": "Separate interfaces for administrators and engineers, each showing what that role needs."
+      },
+      {
+        "icon": "wallet",
+        "title": "Fund allocation",
+        "text": "Administrators allocate funds to projects and follow how they are spent."
+      },
+      {
+        "icon": "boxes",
+        "title": "Resources",
+        "text": "Inventory, staff, equipment and contractors are managed in one place."
+      },
+      {
+        "icon": "chart",
+        "title": "Profit and loss",
+        "text": "Expenses are tracked per project with a clear view of profit and loss."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Allocate",
+        "text": "Admins fund each project",
+        "icon": "wallet"
+      },
+      {
+        "title": "Record",
+        "text": "Engineers log inventory, staff, equipment",
+        "icon": "edit"
+      },
+      {
+        "title": "Track",
+        "text": "Expenses per project",
+        "icon": "receipt"
+      },
+      {
+        "title": "Report",
+        "text": "Profit and loss",
+        "icon": "chart"
+      }
+    ],
+    "role": [
+      "Built modules across the administrator and engineer interfaces",
+      "Built fund allocation and project expense tracking",
+      "Built inventory, staff, equipment and contractor management",
+      "Designed the reporting for each project's profit and loss"
+    ],
+    "stack": ["NestJS", "Node.js", "TypeScript", "MongoDB", "Angular", "Role-based access"],
+    "ask": "Tell me about the construction management system"
+  },
+  {
+    "slug": "automotive-ecommerce",
+    "title": "Automotive e-commerce platform",
+    "image": "automotive.svg",
+    "imageAlt": "An online car parts store with a brake disc product, a shopping cart, a card payment and currency exchange",
+    "summary": "An online store for car parts with payments, customer analytics and pricing that stays right for international buyers.",
+    "highlights": [
+      {
+        "icon": "card",
+        "text": "PayPal checkout"
+      },
+      {
+        "icon": "currency",
+        "text": "Live exchange rates"
+      }
+    ],
+    "glance": {
+      "Type": "E-commerce store",
+      "Used by": "Car owners and workshops worldwide",
+      "My focus": "Features, payments and integrations"
+    },
+    "challenge": "Selling parts across borders means taking payments safely, understanding customers, and showing fair prices in changing currencies. The store needed new features and fixes while keeping checkout reliable and prices current.",
+    "features": [
+      {
+        "icon": "search",
+        "title": "Parts catalogue",
+        "text": "Customers browse automotive parts and add them to the cart."
+      },
+      {
+        "icon": "card",
+        "title": "PayPal payments",
+        "text": "Checkout uses PayPal for secure payment processing."
+      },
+      {
+        "icon": "analytics",
+        "title": "Customer analytics",
+        "text": "Metrilo integration shows how customers find and buy products."
+      },
+      {
+        "icon": "currency",
+        "title": "Live exchange rates",
+        "text": "Scheduled cron jobs keep currency exchange rates up to date for international buyers."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Browse",
+        "text": "Parts catalogue",
+        "icon": "search"
+      },
+      {
+        "title": "Price",
+        "text": "Rates updated by cron jobs",
+        "icon": "currency"
+      },
+      {
+        "title": "Pay",
+        "text": "PayPal checkout",
+        "icon": "card"
+      },
+      {
+        "title": "Learn",
+        "text": "Metrilo analytics",
+        "icon": "analytics"
+      }
+    ],
+    "role": [
+      "Built new store features and fixed issues",
+      "Integrated PayPal for payments",
+      "Integrated Metrilo for customer analytics",
+      "Set up cron jobs that keep exchange rates current"
+    ],
+    "stack": ["PHP", "MySQL", "JavaScript", "PayPal", "Metrilo", "Cron jobs"],
+    "ask": "Tell me about the automotive e-commerce platform"
+  },
+  {
+    "slug": "cloud-billing",
+    "title": "Cloud billing system",
+    "image": "cloud-billing.svg",
+    "imageAlt": "A cloud billing service connected to three stores, with a sales dashboard and a receipt",
+    "summary": "A cloud billing platform that runs billing for many stores at once, managed and monitored from one place.",
+    "highlights": [
+      {
+        "icon": "store",
+        "text": "Many stores, one system"
+      },
+      {
+        "icon": "dashboard",
+        "text": "Store monitoring"
+      }
+    ],
+    "glance": {
+      "Type": "Multi-store SaaS",
+      "Used by": "Store owners and their staff",
+      "My focus": "Multi-store architecture and monitoring"
+    },
+    "challenge": "An owner with several shops should not need a separate system, login and report for each one. The goal was one cloud platform that bills for every store at the same time and lets the owner see how each store is doing.",
+    "features": [
+      {
+        "icon": "store",
+        "title": "Many stores, one system",
+        "text": "Billing for multiple stores runs on the same cloud platform at the same time."
+      },
+      {
+        "icon": "cloud",
+        "title": "Central management",
+        "text": "Owners manage billing for all their stores from one place."
+      },
+      {
+        "icon": "dashboard",
+        "title": "Store monitoring",
+        "text": "Owners monitor how each store is performing."
+      },
+      {
+        "icon": "receipt",
+        "title": "Receipts",
+        "text": "Every sale produces a bill for the customer."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Sell",
+        "text": "Each store bills its sales",
+        "icon": "receipt"
+      },
+      {
+        "title": "Sync",
+        "text": "Bills flow to the cloud",
+        "icon": "sync"
+      },
+      {
+        "title": "Manage",
+        "text": "One place for every store",
+        "icon": "cloud"
+      },
+      {
+        "title": "Monitor",
+        "text": "Each store's performance",
+        "icon": "dashboard"
+      }
+    ],
+    "role": [
+      "Built the cloud billing platform",
+      "Designed it so many stores are served at the same time",
+      "Built central management and per-store monitoring for owners"
+    ],
+    "stack": ["PHP", "Laravel", "MySQL", "Cloud hosting", "REST APIs"],
+    "ask": "Tell me about the cloud billing system"
+  },
+  {
+    "slug": "custom-cms",
+    "title": "Custom CMS with S3 asset storage",
+    "image": "custom-cms.svg",
+    "imageAlt": "A content management editor with page sections, connected to an S3 bucket of images, video and files",
+    "summary": "A content management system where every page is edited section by section, with all images, videos and files stored in Amazon S3.",
+    "highlights": [
+      {
+        "icon": "sections",
+        "text": "Section by section"
+      },
+      {
+        "icon": "upload",
+        "text": "Amazon S3 assets"
+      }
+    ],
+    "glance": {
+      "Type": "Content management system",
+      "Used by": "Content editors",
+      "My focus": "Section editing and S3 asset storage"
+    },
+    "challenge": "Editors need to change one part of a page without touching the rest, and media files pile up fast. The goal was a CMS built around page sections, with every asset stored safely in the cloud and linked to exactly the sections that use it.",
+    "features": [
+      {
+        "icon": "sections",
+        "title": "Section-by-section pages",
+        "text": "Each page is made of sections that editors manage one at a time."
+      },
+      {
+        "icon": "upload",
+        "title": "Amazon S3 storage",
+        "text": "Images, videos and files are stored in Amazon S3."
+      },
+      {
+        "icon": "link",
+        "title": "Linked assets",
+        "text": "Every asset is connected to the sections that use it."
+      },
+      {
+        "icon": "edit",
+        "title": "Simple editing",
+        "text": "Editors update content without touching code."
+      }
+    ],
+    "flow": [
+      {
+        "title": "Pick",
+        "text": "A page and its section",
+        "icon": "sections"
+      },
+      {
+        "title": "Upload",
+        "text": "Assets go to Amazon S3",
+        "icon": "upload"
+      },
+      {
+        "title": "Link",
+        "text": "Assets attach to the section",
+        "icon": "link"
+      },
+      {
+        "title": "Publish",
+        "text": "The page updates",
+        "icon": "globe"
+      }
+    ],
+    "role": [
+      "Built the custom CMS",
+      "Designed the section-by-section page model",
+      "Integrated Amazon S3 for asset storage and linked assets to sections"
+    ],
+    "stack": ["PHP", "Laravel", "MySQL", "Amazon S3", "JavaScript"],
+    "ask": "Tell me about the custom CMS"
+  }
+]

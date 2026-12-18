@@ -428,3 +428,16 @@ if (termCmd && termOut && termRun) {
     }, 45);
   });
 }
+
+// Links such as index.html?ask=Tell%20me%20about%20the%20custom%20CMS#chat (from the project
+// case-study pages) arrive with that question already asked. The address is then tidied up.
+const askedFromLink = new URLSearchParams(location.search).get('ask');
+if (askedFromLink) {
+  dataReady.then(() => {
+    const text = askedFromLink.trim().slice(0, question.maxLength);
+    if (text && replies.unknown) ask(text);
+    const url = new URL(location.href);
+    url.searchParams.delete('ask');
+    history.replaceState(null, '', url);
+  });
+}

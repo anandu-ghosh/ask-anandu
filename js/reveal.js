@@ -42,6 +42,21 @@
         fill: 'backwards', // hidden only while waiting for its stagger delay, never before
       },
     );
+    item.classList.add('is-in-view'); // lets CSS start effects such as the flowing connectors
+    drawIcons(item, Number(item.dataset.revealDelay) || 0);
+  }
+
+  // Line icons (svg.icon-draw, paths with pathLength="1") draw themselves stroke by stroke.
+  function drawIcons(item, delay) {
+    item.querySelectorAll('svg.icon-draw path').forEach((path, i) => {
+      path.animate(
+        [
+          { strokeDasharray: '1 1', strokeDashoffset: 1 },
+          { strokeDasharray: '1 1', strokeDashoffset: 0 },
+        ],
+        { duration: 900, delay: delay + 250 + i * 120, easing: 'ease-out', fill: 'backwards' },
+      );
+    });
   }
 
   const observer = new IntersectionObserver(

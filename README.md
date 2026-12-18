@@ -95,6 +95,7 @@ Then open <http://localhost:8000>. The pond loads three.js from a CDN, so you'll
 | Suggested question buttons | [`data/suggestions.json`](data/suggestions.json) |
 | Footer jokes | [`data/terminal-jokes.json`](data/terminal-jokes.json) |
 | Project cards | the Projects section in [`index.html`](index.html) |
+| Project case-study pages | edit [`data/projects.json`](data/projects.json), then run `cd tools && npm run projects` to rebuild [`projects/`](projects/) and `sitemap.xml` |
 | The pond | [`pond/pond.js`](pond/pond.js), [`pond/pond.css`](pond/pond.css) and weather labels in [`pond/data/weather.json`](pond/data/weather.json) (see [`pond/README.txt`](pond/README.txt)) |
 | Voice recordings | after changing a reply, run `cd tools && npm install && npm run voices` (or `npm run voices -- bio interests` for just some). This sends the reply text to Microsoft's online text-to-speech service. |
 
@@ -106,7 +107,8 @@ css/           styles.css: all the styling
 js/            app.js: question matching, voice in and out, footer terminal
                banner.js: the pixel portrait animation in the banner
                reveal.js: sections animating in as you scroll
-data/          replies, suggested questions and footer jokes (JSON)
+data/          replies, suggested questions, footer jokes and project case studies (JSON)
+projects/      one case-study page per project, generated from data/projects.json
 audio/         voice replies (audio/replies/), Malayalam easter-egg clip, pond splash
 tools/         script that regenerates the voice replies
 images/        portrait and project images
